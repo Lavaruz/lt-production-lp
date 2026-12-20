@@ -5,22 +5,27 @@
   --c-surface: #FFFFFF;     /* Kartu / input */
   --c-surface-2: #ECEAE3;   /* Pemisah halus, section selang-seling */
   --c-ink-block: #161614;   /* Blok kontras tinggi: ringkasan estimasi, footer */
-  --c-ink-line: #34332E;    /* Garis di atas blok gelap */
+  --c-ink-line: #2C2C33;    /* Garis di atas blok gelap */
 
   /* Teks */
   --c-text: #1A1A18;
   --c-muted: #57564F;
   --c-on-dark: #F6F5F1;
-  --c-on-dark-muted: #B3B1A7;
+  --c-on-dark-muted: #B4B4BD;
 
   /* Garis */
   --c-line: #DDDAD0;
 
-  /* Aksen tunggal: Deep Brass */
-  --c-accent: #A65E1E;
-  --c-accent-hover: #8A4C16;
-  --c-accent-on-dark: #D9965A;  /* versi terang untuk teks kecil di blok gelap (kontras AA) */
-  --c-accent-soft: #F3E6D6;
+  /* Warna brand dari logo: merah LT, emas PRO, hitam.
+     Proporsi: ±60% netral terang, ±30% hitam, ±10% merah + emas.
+     Merah = aksi & penanda aktif. Emas = hanya di atas blok hitam (angka, label). */
+  --c-accent: #D62A1E;            /* Merah LT: tombol utama, indikator aktif (putih di atasnya 5,0:1) */
+  --c-accent-hover: #B01F15;
+  --c-accent-text: #B01F15;       /* Merah untuk teks kecil di latar terang (6,3:1) */
+  --c-accent-soft: #FBE9E7;
+  --c-gold: #D4A72C;              /* Emas PRO: di atas hitam 8,6:1 */
+  --c-gold-soft: #F6EBC8;         /* Isi lembut untuk kotak saran, teks gelap di atasnya */
+  --c-accent-on-dark: var(--c-gold);
 
   /* Tipografi */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
