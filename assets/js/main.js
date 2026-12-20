@@ -123,13 +123,14 @@
     var stepPower = document.getElementById("step-power");
     var stepGenset = document.getElementById("step-genset");
     var powerHint = document.getElementById("power-hint");
+    var powerOk = document.getElementById("power-ok");
     var advisory = document.getElementById("advisory");
     var kvaBox = document.getElementById("kva-options");
     var list = document.getElementById("sum-list");
     var totalEl = document.getElementById("sum-total");
     var shipEl = document.getElementById("sum-ship");
     var waBtn = document.getElementById("sim-wa");
-    var qty = { ac: 1, misty: 1 };
+    var qty = { ac: 0, misty: 0 };
 
     // Pilihan kapasitas genset dibuat dari data
     GENSET.forEach(function (g, i) {
@@ -150,13 +151,16 @@
       return form.querySelector('input[name="' + name + '"]').checked;
     }
 
+    // Kuantitas 0 = tidak dipilih. Centang dan angka selalu sejalan.
     function setQtyUI(key) {
       var box = form.querySelector('[data-qty="' + key + '"]');
-      var on = checked(key);
+      var on = qty[key] >= 1;
+      form.querySelector('input[name="' + key + '"]').checked = on;
       box.classList.toggle("is-off", !on);
+      box.closest(".addon").classList.toggle("is-active", on);
       document.getElementById("qty-" + key).textContent = String(qty[key]);
-      box.querySelector('[data-step="-1"]').disabled = !on || qty[key] <= 1;
-      box.querySelector('[data-step="1"]').disabled = !on || qty[key] >= QTY_MAX;
+      box.querySelector('[data-step="-1"]').disabled = qty[key] <= 0;
+      box.querySelector('[data-step="1"]').disabled = qty[key] >= QTY_MAX;
     }
 
     function compute() {
@@ -183,8 +187,8 @@
 
       var l = LIGHTING[val("lighting")];
       if (l) items.push({ name: l.name, note: "Per acara · termasuk tripod, kru & instalasi", price: l.price });
-      if (checked("ac")) items.push({ name: "AC Pelaminan 4 PK" + (qty.ac > 1 ? " × " + qty.ac : ""), note: rupiah(AC_PRICE) + " per unit", price: AC_PRICE * qty.ac });
-      if (checked("misty")) items.push({ name: "Mistyfan" + (qty.misty > 1 ? " × " + qty.misty : ""), note: rupiah(MISTY_PRICE) + " per unit", price: MISTY_PRICE * qty.misty });
+      if (qty.ac >= 1) items.push({ name: "AC Pelaminan 4 PK" + (qty.ac > 1 ? " × " + qty.ac : ""), note: rupiah(AC_PRICE) + " per unit", price: AC_PRICE * qty.ac });
+      if (qty.misty >= 1) items.push({ name: "Mistyfan" + (qty.misty > 1 ? " × " + qty.misty : ""), note: rupiah(MISTY_PRICE) + " per unit", price: MISTY_PRICE * qty.misty });
 
       var total = items.reduce(function (sum, it) { return sum + it.price; }, 0);
       return { need: need, power: power, area: val("area"), items: items, total: total, advise: advise };
@@ -214,6 +218,8 @@
       return lines.join("\n");
     }
 
+    var userTouched = false;
+
     function render() {
       var need = val("need");
       var isGenset = need === "genset";
@@ -221,8 +227,11 @@
       stepGenset.hidden = !isGenset;
 
       var s = SOUND[need];
+      powerOk.hidden = true;
       if (!isGenset && s.genset) {
-        powerHint.innerHTML = "<strong>" + s.name.replace("Sound System ", "") + " sudah termasuk Genset " + s.genset + " kVA</strong> tanpa biaya tambahan.";
+        powerHint.innerHTML = "";
+        powerOk.hidden = false;
+        powerOk.textContent = "Paket ini sudah termasuk Genset " + s.genset + " kVA — aman untuk listrik rumah maupun area tenda.";
       } else if (!isGenset && val("power") === "need") {
         powerHint.innerHTML = "Genset 10 kVA (" + rupiah(GENSET[0].price) + ", durasi 8 jam) ditambahkan ke estimasi.";
       } else {
@@ -240,6 +249,8 @@
 
       var r = compute();
       advisory.hidden = !r.advise;
+      var ex = document.getElementById("sum-example");
+      if (ex) ex.hidden = userTouched;
 
       list.innerHTML = "";
       r.items.forEach(function (it) {
@@ -264,13 +275,19 @@
       waBtn.setAttribute("href", waUrl(buildMessage(r)));
     }
 
-    form.addEventListener("change", render);
+    form.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t && (t.name === "ac" || t.name === "misty")) qty[t.name] = t.checked ? Math.max(1, qty[t.name]) : 0;
+      render();
+    });
+    form.addEventListener("input", function () { userTouched = true; });
+    form.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".qty button")) userTouched = true; });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
 
     form.querySelectorAll(".qty button").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.closest(".qty").getAttribute("data-qty");
-        qty[key] = Math.min(QTY_MAX, Math.max(1, qty[key] + Number(btn.getAttribute("data-step"))));
+        qty[key] = Math.min(QTY_MAX, Math.max(0, qty[key] + Number(btn.getAttribute("data-step"))));
         render();
       });
     });
@@ -281,6 +298,7 @@
     }
 
     document.getElementById("switch-silver").addEventListener("click", function () {
+      userTouched = true;
       setRadio("need", "silver");
       render();
       var el = form.querySelector('input[name="need"][value="silver"]');
@@ -290,6 +308,7 @@
     // Baris "Tentukan Kebutuhan Anda" di hero memilih preset simulasi
     document.querySelectorAll("[data-preset]").forEach(function (el) {
       el.addEventListener("click", function () {
+        userTouched = true;
         setRadio("need", el.getAttribute("data-preset"));
         render();
       });
@@ -298,25 +317,42 @@
     render();
   }
 
-  /* ---------- Galeri dokumentasi ---------- */
+  /* ---------- Galeri dokumentasi ----------
+     Foto: assets/gallery/doc-01.webp … doc-06.webp (slot kosong tidak tampil).
+     Keterangan opsional per foto: assets/gallery/captions.json. Tanpa keterangan, foto tampil tanpa teks. */
   var gallery = document.getElementById("gallery");
   if (gallery) {
     var shots = Array.prototype.slice.call(gallery.querySelectorAll(".shot[data-src]"));
-    shots.forEach(function (fig) {
-      var probe = new Image();
-      probe.onload = function () {
-        var img = document.createElement("img");
-        img.src = fig.getAttribute("data-src");
-        img.alt = ""; // keterangan sudah ada di figcaption
-        img.width = probe.naturalWidth;
-        img.height = probe.naturalHeight;
-        img.loading = "lazy";
-        img.decoding = "async";
-        fig.insertBefore(img, fig.firstChild);
-        fig.hidden = false;
-        gallery.hidden = false;
-      };
-      probe.src = fig.getAttribute("data-src");
+    var captions = {};
+    var loadCaptions = window.fetch
+      ? fetch("assets/gallery/captions.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      : Promise.resolve({});
+
+    loadCaptions.then(function (data) {
+      captions = data || {};
+      shots.forEach(function (fig) {
+        var src = fig.getAttribute("data-src");
+        var probe = new Image();
+        probe.onload = function () {
+          var text = String(captions[src.split("/").pop()] || "").trim();
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = text;
+          img.width = probe.naturalWidth;
+          img.height = probe.naturalHeight;
+          img.loading = "lazy";
+          img.decoding = "async";
+          fig.insertBefore(img, fig.firstChild);
+          if (text) {
+            var cap = document.createElement("figcaption");
+            cap.textContent = text;
+            fig.appendChild(cap);
+          }
+          fig.hidden = false;
+          gallery.hidden = false;
+        };
+        probe.src = src;
+      });
     });
   }
 })();

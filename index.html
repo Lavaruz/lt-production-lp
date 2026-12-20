@@ -39,8 +39,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=20261220c">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220c">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261220d">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220d">
 
   <script type="application/ld+json">
   {
@@ -115,14 +115,14 @@
       <div class="container grid-12">
         <div class="hero-main">
           <p class="eyebrow mono">Bantul &amp; Daerah Istimewa Yogyakarta · Sound · Lighting · Genset</p>
-          <h1 id="hero-title">Sewa Sound System, Lighting, dan Genset untuk Berbagai Skala Acara.</h1>
-          <p class="lead">LT Production menyediakan perangkat audio, tata cahaya, dan dukungan daya listrik untuk pernikahan, rapat, pengajian, gathering, hingga panggung konser. Tersedia sewa paketan maupun satuan dengan dukungan teknisi di lokasi.</p>
+          <h1 id="hero-title">Sound Jernih, Pelaminan Terang, Listrik Aman—Untuk Acara Rumahan hingga Konser 1.000 Tamu.</h1>
+          <p class="lead">LT Production menyewakan sound system, lighting, AC pelaminan, dan genset untuk akad, resepsi, pengajian, rapat, gathering, sampai panggung konser. Bisa paketan, bisa satuan, dan teknisi berjaga di lokasi sampai acara selesai.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#simulasi">Bantu Pilih Paket</a>
             <a class="btn btn-ghost" href="#harga">Lihat Daftar Harga</a>
           </div>
           <ul class="facts mono" aria-label="Ketentuan utama">
-            <li>DP Penguncian Tanggal <strong>Rp 500.000</strong></li>
+            <li>DP Kunci Tanggal <strong>Rp 500.000</strong></li>
             <li>Hitungan Sound &amp; Lighting <strong>Per Acara</strong></li>
             <li>Loading <strong>H-1 atau Hari H</strong></li>
           </ul>
@@ -130,6 +130,7 @@
 
         <aside class="hero-router" aria-labelledby="router-title">
           <h2 id="router-title" class="label mono">Tentukan Kebutuhan Anda</h2>
+          <p class="router-help">Pilih salah satu. Simulasi di bawah langsung menyesuaikan.</p>
           <ol class="router">
             <li>
               <a href="#simulasi" data-preset="A">
@@ -142,7 +143,7 @@
               </a>
             </li>
             <li>
-              <a href="#harga" data-tab-target="sound">
+              <a href="#simulasi" data-preset="silver">
                 <span class="router-num mono">02</span>
                 <span class="router-body">
                   <strong>Resepsi Pernikahan &amp; Gathering</strong>
@@ -156,7 +157,7 @@
                 <span class="router-num mono">03</span>
                 <span class="router-body">
                   <strong>Event Besar / Gala Dinner / Semi-Konser</strong>
-                  <span class="mono">Line Array 10.000W · ±1.000 tamu</span>
+                  <span class="mono">Sound 10.000W · ±1.000 tamu</span>
                 </span>
                 <span class="router-arrow" aria-hidden="true">→</span>
               </a>
@@ -193,10 +194,10 @@
             <fieldset class="step">
               <legend><span class="step-num mono">1</span> Jenis kebutuhan utama</legend>
               <div class="options">
-                <label class="opt"><input type="radio" name="need" value="A" checked>
-                  <span class="opt-main">Hanya Sambutan / MC / Rapat</span>
+                <label class="opt"><input type="radio" name="need" value="A">
+                  <span class="opt-main">Sambutan / MC / Rapat / Pengajian</span>
                   <span class="opt-meta mono">±100 tamu · Paket A</span></label>
-                <label class="opt"><input type="radio" name="need" value="B">
+                <label class="opt"><input type="radio" name="need" value="B" checked>
                   <span class="opt-main">Acara dengan Hiburan Akustik</span>
                   <span class="opt-meta mono">±500 tamu · Paket B</span></label>
                 <label class="opt"><input type="radio" name="need" value="silver">
@@ -216,16 +217,17 @@
 
             <!-- Langkah 2 -->
             <fieldset class="step" id="step-power">
-              <legend><span class="step-num mono">2</span> Kesiapan daya listrik lokasi</legend>
+              <legend><span class="step-num mono">2</span> Kondisi listrik di lokasi acara?</legend>
               <div class="options options-2">
                 <label class="opt"><input type="radio" name="power" value="ok" checked>
-                  <span class="opt-main">Listrik gedung / daya lokasi memadai</span></label>
+                  <span class="opt-main">Listrik gedung / daya besar (aman)</span></label>
                 <label class="opt"><input type="radio" name="power" value="need">
-                  <span class="opt-main">Listrik rumah terbatas / area tenda (perlu genset)</span></label>
+                  <span class="opt-main">Listrik rumah / area tenda (butuh genset biar nggak jeglek)</span></label>
               </div>
               <p class="hint" id="power-hint" aria-live="polite"></p>
+              <p class="info-ok" id="power-ok" role="status" hidden></p>
               <div class="advisory" id="advisory" hidden>
-                <p>Dengan selisih <strong class="mono">Rp 450.000</strong>, Anda dapat mempertimbangkan <strong>Paket Silver (Rp 2.500.000)</strong> yang sudah mencakup daya 5.000W, mixer digital Midas MR18, serta Genset 10 kVA.</p>
+                <p>Lebih hemat nambah <strong class="mono">Rp 450.000</strong> ke <strong>Paket Silver (Rp 2.500.000)</strong> — suara naik ke 5.000W, mixer Midas MR18, dan sudah langsung termasuk Genset 10 kVA.</p>
                 <button type="button" class="btn btn-ghost btn-sm" id="switch-silver">Beralih ke Paket Silver</button>
               </div>
             </fieldset>
@@ -255,7 +257,7 @@
                   <label class="check"><input type="checkbox" name="ac"><span>AC Pelaminan 4 PK <em class="mono">Rp 850.000</em></span></label>
                   <div class="qty" data-qty="ac">
                     <button type="button" data-step="-1" aria-label="Kurangi jumlah AC">−</button>
-                    <output class="mono" id="qty-ac" aria-label="Jumlah unit AC">1</output>
+                    <output class="mono" id="qty-ac" aria-label="Jumlah unit AC">0</output>
                     <button type="button" data-step="1" aria-label="Tambah jumlah AC">+</button>
                   </div>
                 </div>
@@ -263,7 +265,7 @@
                   <label class="check"><input type="checkbox" name="misty"><span>Mistyfan <em class="mono">Rp 250.000</em></span></label>
                   <div class="qty" data-qty="misty">
                     <button type="button" data-step="-1" aria-label="Kurangi jumlah mistyfan">−</button>
-                    <output class="mono" id="qty-misty" aria-label="Jumlah unit mistyfan">1</output>
+                    <output class="mono" id="qty-misty" aria-label="Jumlah unit mistyfan">0</output>
                     <button type="button" data-step="1" aria-label="Tambah jumlah mistyfan">+</button>
                   </div>
                 </div>
@@ -275,12 +277,12 @@
                   <span class="opt-main">Wilayah Kabupaten Bantul</span></label>
                 <label class="opt"><input type="radio" name="area" value="luar">
                   <span class="opt-main">Di luar Bantul</span>
-                  <span class="opt-meta">Kota Jogja, Sleman, dll. Biaya kirim dikonfirmasi via WhatsApp.</span></label>
+                  <span class="opt-meta">Kota Jogja, Sleman, dll. Ongkir dikonfirmasi sebelum DP.</span></label>
               </div>
             </fieldset>
 
             <div class="sim-mini" aria-hidden="true">
-              <span>Estimasi <strong class="mono" id="mini-total">Rp 0</strong></span>
+              <span>Estimasi <strong class="mono" id="mini-total">Rp 1.300.000</strong></span>
               <a href="#sum-title" tabindex="-1">Lihat ringkasan</a>
             </div>
           </div>
@@ -289,13 +291,16 @@
           <aside class="sim-summary" aria-labelledby="sum-title">
             <div class="summary-inner">
               <h3 id="sum-title" class="label mono">Ringkasan Estimasi</h3>
-              <ul class="sum-list" id="sum-list" aria-live="polite"></ul>
+              <ul class="sum-list" id="sum-list" aria-live="polite">
+                <li><span class="sum-name">Sound System Paket B<small>±500 tamu · 3.000 W · per acara</small></span><span class="sum-price">Rp 1.300.000</span></li>
+              </ul>
               <div class="sum-total">
                 <span>Total Estimasi Biaya</span>
-                <strong class="mono" id="sum-total">Rp 0</strong>
+                <strong class="mono" id="sum-total">Rp 1.300.000</strong>
               </div>
               <p class="sum-note mono" id="sum-ship" hidden>Belum termasuk ongkos kirim</p>
-              <p class="sum-dp mono">Uang muka penguncian tanggal: Rp 500.000</p>
+              <p class="sum-example" id="sum-example">Contoh awal: Paket B. Ubah pilihan di sebelah kiri untuk menyesuaikan.</p>
+              <p class="sum-dp mono">DP Kunci Tanggal: Rp 500.000</p>
               <a class="btn btn-primary btn-block" id="sim-wa" href="https://wa.me/6285740159888" target="_blank" rel="noopener">Konfirmasi Tanggal via WhatsApp</a>
               <p class="sum-fine">Estimasi berdasarkan daftar harga resmi. Tim kami akan mengonfirmasi ketersediaan tanggal dan kesesuaian perangkat dengan lokasi.</p>
             </div>
@@ -345,7 +350,7 @@
                   <li>Speaker monitor aktif 1 unit</li>
                   <li>Mixer 8 channel</li>
                   <li>Mic wireless 2 unit</li>
-                  <li>Mic kabel</li>
+                  <li>Mic kabel (jumlah menyesuaikan kebutuhan acara)</li>
                   <li>Kabel lengkap</li>
                   <li>Stand mic</li>
                 </ul>
@@ -411,7 +416,8 @@
             <li class="plan">
               <div class="plan-head">
                 <h4>Paket Gold</h4>
-                <p class="plan-use">Groundstage, pernikahan/gathering, band, alat musik klasik</p>
+                <p class="plan-use">Panggung lantai (groundstage), pernikahan/gathering, band, alat musik klasik</p>
+                <p class="plan-note"><strong>Upgrade dari Silver:</strong> genset 2x lebih besar (20 kVA), speaker ganda (Top 215 / Sub 218) untuk area lebih luas, dan mixer Midas M32 32-channel (siap full band &amp; instrumen klasik).</p>
               </div>
               <dl class="plan-spec mono">
                 <div><dt>Kapasitas</dt><dd>±800 tamu · 5.000 W</dd></div>
@@ -429,8 +435,8 @@
                   <li>Speaker delay 2 unit</li>
                   <li>Mixer digital 32 channel Midas M32</li>
                   <li>Mic wireless system 3 unit</li>
-                  <li>Mic kabel lengkap</li>
-                  <li>Direct box</li>
+                  <li>Mic kabel lengkap (jumlah menyesuaikan riders / kebutuhan acara)</li>
+                  <li>Direct box (jumlah menyesuaikan riders / kebutuhan acara)</li>
                   <li>Kabel lengkap</li>
                   <li>Stand mic sesuai kebutuhan</li>
                   <li>Genset 20 kVA</li>
@@ -440,7 +446,7 @@
             <li class="plan">
               <div class="plan-head">
                 <h4>Premium Large</h4>
-                <p class="plan-use">Line array, gala dinner, gathering besar, semi-konser (full band indoor/outdoor)</p>
+                <p class="plan-use">Gala dinner, gathering besar, semi-konser (full band indoor/outdoor)</p>
               </div>
               <dl class="plan-spec mono">
                 <div><dt>Kapasitas</dt><dd>±1.000 tamu · 10.000 W</dd></div>
@@ -456,9 +462,9 @@
                   <li>Speaker utama line array 10.000 watt</li>
                   <li>Speaker monitor panggung 6 unit</li>
                   <li>Mixer digital 32 channel</li>
-                  <li>Mic wireless</li>
-                  <li>Mic kabel lengkap</li>
-                  <li>Direct box</li>
+                  <li>Mic wireless (jumlah menyesuaikan riders / kebutuhan acara)</li>
+                  <li>Mic kabel lengkap (jumlah menyesuaikan riders / kebutuhan acara)</li>
+                  <li>Direct box (jumlah menyesuaikan riders / kebutuhan acara)</li>
                   <li>Kabel lengkap</li>
                   <li>Stand mic sesuai kebutuhan</li>
                   <li>Genset 40 kVA</li>
@@ -472,49 +478,83 @@
         <div class="tab-panel" role="tabpanel" id="panel-lighting" aria-labelledby="tab-lighting" tabindex="0">
           <h3 class="panel-title">Paket Lighting <span class="mono">· per acara, termasuk tripod, kru &amp; instalasi</span></h3>
           <ul class="plans">
-            <li class="plan">
+            <li class="plan plan-lite">
               <div class="plan-head">
                 <h4>Lighting General</h4>
                 <p class="plan-use">Pencahayaan dasar untuk pelaminan/panggung</p>
+                <p class="plan-effect"><span class="mono">Efek yang didapat</span>Penerangan fokus ke wajah pengantin atau pembicara agar terang dan tidak kusam di foto maupun video.</p>
               </div>
-              <dl class="plan-spec mono"><div><dt>Perangkat</dt><dd>Lampu fresnel 2 unit</dd></div></dl>
               <div class="plan-buy">
                 <p class="price mono">Rp 750.000</p>
                 <a class="btn btn-ghost btn-sm" href="https://wa.me/6285740159888" data-wa-item="Lighting General (Rp 750.000 per acara)" target="_blank" rel="noopener">Pilih Paket Ini</a>
               </div>
+              <details class="plan-detail">
+                <summary>Lihat Rincian Perangkat Teknis</summary>
+                <ul class="spec-list">
+                  <li>Lampu fresnel 2 unit</li>
+                </ul>
+              </details>
             </li>
-            <li class="plan">
+            <li class="plan plan-lite">
               <div class="plan-head">
                 <h4>Lighting Minimalis</h4>
                 <p class="plan-use">Pencahayaan pelaminan dengan sorotan dinamis</p>
+                <p class="plan-effect"><span class="mono">Efek yang didapat</span>Pelaminan terang plus sorotan cahaya bergerak (2 beam) untuk momen kirab atau masuk pengantin.</p>
               </div>
-              <dl class="plan-spec mono"><div><dt>Perangkat</dt><dd>Lampu fresnel 2 unit, lampu beam 2 unit, mixer control lampu</dd></div></dl>
               <div class="plan-buy">
                 <p class="price mono">Rp 1.800.000</p>
                 <a class="btn btn-ghost btn-sm" href="https://wa.me/6285740159888" data-wa-item="Lighting Minimalis (Rp 1.800.000 per acara)" target="_blank" rel="noopener">Pilih Paket Ini</a>
               </div>
+              <details class="plan-detail">
+                <summary>Lihat Rincian Perangkat Teknis</summary>
+                <ul class="spec-list">
+                  <li>Lampu fresnel 2 unit</li>
+                  <li>Lampu beam 2 unit</li>
+                  <li>Mixer control lampu</li>
+                </ul>
+              </details>
             </li>
-            <li class="plan">
+            <li class="plan plan-lite">
               <div class="plan-head">
                 <h4>Lighting Silver</h4>
                 <p class="plan-use">Tata cahaya panggung &amp; pelaminan berwarna dengan efek hazer</p>
+                <p class="plan-effect"><span class="mono">Efek yang didapat</span>Warna panggung lebih hidup (Par LED) dan kabut tipis (hazer) agar garis sorotan lampu terlihat dramatis di video.</p>
               </div>
-              <dl class="plan-spec mono"><div><dt>Perangkat</dt><dd>Lampu fresnel 2 unit, lampu beam 4 unit, Par LED 4 unit, hazer 1 unit, mixer control lampu</dd></div></dl>
               <div class="plan-buy">
                 <p class="price mono">Rp 3.500.000</p>
                 <a class="btn btn-ghost btn-sm" href="https://wa.me/6285740159888" data-wa-item="Lighting Silver (Rp 3.500.000 per acara)" target="_blank" rel="noopener">Pilih Paket Ini</a>
               </div>
+              <details class="plan-detail">
+                <summary>Lihat Rincian Perangkat Teknis</summary>
+                <ul class="spec-list">
+                  <li>Lampu fresnel 2 unit</li>
+                  <li>Lampu beam 4 unit</li>
+                  <li>Par LED 4 unit</li>
+                  <li>Hazer 1 unit</li>
+                  <li>Mixer control lampu</li>
+                </ul>
+              </details>
             </li>
-            <li class="plan">
+            <li class="plan plan-lite">
               <div class="plan-head">
                 <h4>Lighting Gold</h4>
                 <p class="plan-use">Tata cahaya menyeluruh untuk resepsi atau panggung skala besar</p>
+                <p class="plan-effect"><span class="mono">Efek yang didapat</span>Pencahayaan penuh untuk tenda besar atau ballroom, sorotan merata dari banyak sudut (8 beam, 6 Par LED).</p>
               </div>
-              <dl class="plan-spec mono"><div><dt>Perangkat</dt><dd>Lampu fresnel 4 unit, lampu beam 8 unit, Par LED 6 unit, hazer 1 unit, mixer control lampu</dd></div></dl>
               <div class="plan-buy">
                 <p class="price mono">Rp 5.000.000</p>
                 <a class="btn btn-ghost btn-sm" href="https://wa.me/6285740159888" data-wa-item="Lighting Gold (Rp 5.000.000 per acara)" target="_blank" rel="noopener">Pilih Paket Ini</a>
               </div>
+              <details class="plan-detail">
+                <summary>Lihat Rincian Perangkat Teknis</summary>
+                <ul class="spec-list">
+                  <li>Lampu fresnel 4 unit</li>
+                  <li>Lampu beam 8 unit</li>
+                  <li>Par LED 6 unit</li>
+                  <li>Hazer 1 unit</li>
+                  <li>Mixer control lampu</li>
+                </ul>
+              </details>
             </li>
           </ul>
 
@@ -550,16 +590,16 @@
                 <tr><th scope="col">Kapasitas</th><th scope="col">Peruntukan Umum</th><th scope="col">Ketentuan</th><th scope="col" class="num">Tarif</th><th scope="col"><span class="sr-only">Aksi</span></th></tr>
               </thead>
               <tbody id="genset-rows">
-                <tr><th scope="row" class="mono">10 kVA</th><td data-label="Peruntukan">Acara rumah tangga, sound skala kecil</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 750.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 10 kVA (Rp 750.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">15 kVA</th><td data-label="Peruntukan" class="is-empty">—</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 15 kVA (Rp 1.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">20 kVA</th><td data-label="Peruntukan">Resepsi tenda dengan sound system &amp; tata cahaya</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.350.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 20 kVA (Rp 1.350.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">25 kVA</th><td data-label="Peruntukan" class="is-empty">—</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.550.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 25 kVA (Rp 1.550.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">30 kVA</th><td data-label="Peruntukan" class="is-empty">—</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.850.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 30 kVA (Rp 1.850.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">40 kVA</th><td data-label="Peruntukan">Acara skala besar atau full band</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 2.400.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 40 kVA (Rp 2.400.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">50 kVA</th><td data-label="Peruntukan" class="is-empty">—</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 3.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 50 kVA (Rp 3.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">60 kVA</th><td data-label="Peruntukan" class="is-empty">—</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 3.500.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 60 kVA (Rp 3.500.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">80 kVA</th><td data-label="Peruntukan" class="is-empty">—</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 4.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 80 kVA (Rp 4.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
-                <tr><th scope="row" class="mono">100 kVA</th><td data-label="Peruntukan">Konser atau event skala besar</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 5.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 100 kVA (Rp 5.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">10 kVA</th><td data-label="Peruntukan">Acara rumahan, sound skala kecil &amp; lampu standar</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 750.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 10 kVA (Rp 750.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">15 kVA</th><td data-label="Peruntukan">Resepsi rumahan dengan sound akustik &amp; lampu tenda</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 15 kVA (Rp 1.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">20 kVA</th><td data-label="Peruntukan">Resepsi tenda dengan sound band (5.000W) &amp; lighting minimalis</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.350.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 20 kVA (Rp 1.350.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">25 kVA</th><td data-label="Peruntukan">Resepsi tenda + sound + lighting + 1 unit AC Pelaminan</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.550.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 25 kVA (Rp 1.550.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">30 kVA</th><td data-label="Peruntukan">Resepsi tenda besar + sound + lighting + 2 unit AC Pelaminan</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 1.850.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 30 kVA (Rp 1.850.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">40 kVA</th><td data-label="Peruntukan">Full band, lighting lengkap (Silver/Gold), atau acara outdoor menengah</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 2.400.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 40 kVA (Rp 2.400.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">50 kVA</th><td data-label="Peruntukan">Event skala besar, beberapa AC standing, atau cadangan listrik gedung</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 3.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 50 kVA (Rp 3.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">60 kVA</th><td data-label="Peruntukan">Gathering besar / ballroom dengan beban sound, lighting, dan LED/AC bersamaan</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 3.500.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 60 kVA (Rp 3.500.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">80 kVA</th><td data-label="Peruntukan">Konser skala menengah, festival outdoor, atau panggung besar</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 4.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 80 kVA (Rp 4.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
+                <tr><th scope="row" class="mono">100 kVA</th><td data-label="Peruntukan">Konser besar, festival multi-panggung, atau suplai daya penuh venue</td><td data-label="Ketentuan">8 jam · solar · kru</td><td class="num mono" data-label="Tarif">Rp 5.000.000</td><td><a class="link-action" href="https://wa.me/6285740159888" data-wa-item="Sewa Genset 100 kVA (Rp 5.000.000, durasi 8 jam termasuk solar dan kru)" target="_blank" rel="noopener">Pesan</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -568,8 +608,8 @@
         <ul class="terms">
           <li><span class="mono">Sound &amp; Lighting</span>Tarif dihitung per acara.</li>
           <li><span class="mono">Genset Satuan</span>Durasi 8 jam, sudah termasuk BBM solar dan kru.</li>
-          <li><span class="mono">Luar Bantul</span>Biaya pengiriman dikonfirmasi terlebih dahulu melalui WhatsApp.</li>
-          <li><span class="mono">Uang Muka</span>Rp 500.000 untuk mengunci tanggal acara.</li>
+          <li><span class="mono">Luar Bantul</span>Ongkir dihitung sesuai jarak dan armada, disampaikan sebelum DP.</li>
+          <li><span class="mono">DP Kunci Tanggal</span>Rp 500.000 untuk mengunci tanggal acara.</li>
         </ul>
       </div>
     </section>
@@ -585,14 +625,14 @@
           </div>
         </header>
 
-        <!-- Foto dimuat dari assets/gallery/doc-01.webp s.d. doc-06.webp. Slot tanpa file tidak ditampilkan. Lihat assets/gallery/README.md -->
+        <!-- Foto dimuat dari assets/gallery/doc-01.webp s.d. doc-06.webp. Keterangan dari assets/gallery/captions.json. Slot tanpa file tidak ditampilkan. Lihat assets/gallery/README.md -->
         <div class="gallery" id="gallery" hidden>
-          <figure class="shot" data-src="assets/gallery/doc-01.webp" hidden><figcaption>Instalasi Sound System &amp; Tata Cahaya — Dokumentasi LT Production</figcaption></figure>
-          <figure class="shot" data-src="assets/gallery/doc-02.webp" hidden><figcaption>Instalasi Sound System &amp; Tata Cahaya — Dokumentasi LT Production</figcaption></figure>
-          <figure class="shot" data-src="assets/gallery/doc-03.webp" hidden><figcaption>Instalasi Sound System &amp; Tata Cahaya — Dokumentasi LT Production</figcaption></figure>
-          <figure class="shot" data-src="assets/gallery/doc-04.webp" hidden><figcaption>Instalasi Sound System &amp; Tata Cahaya — Dokumentasi LT Production</figcaption></figure>
-          <figure class="shot" data-src="assets/gallery/doc-05.webp" hidden><figcaption>Instalasi Sound System &amp; Tata Cahaya — Dokumentasi LT Production</figcaption></figure>
-          <figure class="shot" data-src="assets/gallery/doc-06.webp" hidden><figcaption>Instalasi Sound System &amp; Tata Cahaya — Dokumentasi LT Production</figcaption></figure>
+          <figure class="shot" data-src="assets/gallery/doc-01.webp" hidden></figure>
+          <figure class="shot" data-src="assets/gallery/doc-02.webp" hidden></figure>
+          <figure class="shot" data-src="assets/gallery/doc-03.webp" hidden></figure>
+          <figure class="shot" data-src="assets/gallery/doc-04.webp" hidden></figure>
+          <figure class="shot" data-src="assets/gallery/doc-05.webp" hidden></figure>
+          <figure class="shot" data-src="assets/gallery/doc-06.webp" hidden></figure>
         </div>
 
         <div class="doc-access grid-12" id="doc-access">
@@ -632,8 +672,8 @@
             </li>
             <li>
               <span class="step-no mono">03</span>
-              <div><h3>Konfirmasi Jadwal (DP Rp 500.000)</h3>
-              <p>Tanggal acara resmi dikunci setelah pembayaran uang muka sebesar Rp 500.000.</p></div>
+              <div><h3>DP Kunci Tanggal (Rp 500.000)</h3>
+              <p>Tanggal acara resmi dikunci setelah DP Kunci Tanggal sebesar Rp 500.000 dibayarkan.</p></div>
             </li>
             <li>
               <span class="step-no mono">04</span>
@@ -650,7 +690,7 @@
               <dt>Akses Kendaraan Logistik</dt>
               <dd>Pastikan tersedia akses jalan dan ruang penempatan yang memadai untuk penurunan perangkat serta unit genset.</dd>
               <dt>Penyesuaian Wilayah Luar Bantul</dt>
-              <dd>Layanan mencakup seluruh DIY dan sekitarnya. Untuk lokasi di luar Kabupaten Bantul, mohon konfirmasi alamat terlebih dahulu guna perhitungan logistik.</dd>
+              <dd>Kami melayani seluruh DIY dan sekitarnya. Kirim alamat lokasi lewat WhatsApp, ongkirnya kami hitung di awal.</dd>
             </dl>
           </aside>
         </div>
@@ -666,8 +706,8 @@
         </header>
         <div class="faq">
           <details>
-            <summary>Bagaimana ketentuan pembayaran dan uang muka?</summary>
-            <p>Uang muka sebesar Rp 500.000 dibayarkan untuk mengunci tanggal acara. Detail pelunasan dikonfirmasi bersama tim saat pemesanan.</p>
+            <summary>Bagaimana ketentuan pembayaran dan DP?</summary>
+            <p>DP Kunci Tanggal sebesar Rp 500.000 dibayarkan untuk mengunci tanggal acara. Detail pelunasan dikonfirmasi bersama tim saat pemesanan.</p>
           </details>
           <details>
             <summary>Bagaimana sistem hitungan sewa perangkat?</summary>
@@ -675,7 +715,7 @@
           </details>
           <details>
             <summary>Apakah melayani lokasi di luar Kabupaten Bantul?</summary>
-            <p>Ya. Kami melayani Kota Yogyakarta, Sleman, Kulon Progo, Gunungkidul, hingga Klaten dan sekitarnya. Mohon hubungi tim terlebih dahulu melalui WhatsApp untuk konfirmasi ketersediaan dan biaya pengiriman.</p>
+            <p>Ya. Kami melayani Kota Yogyakarta, Sleman, Kulon Progo, Gunungkidul, hingga Klaten dan sekitarnya.</p>
           </details>
           <details>
             <summary>Kapan proses pemasangan (loading) alat dilakukan?</summary>
@@ -691,6 +731,18 @@
               <li><span class="mono">10.000 W</span>±1.000 tamu, gala dinner, atau semi-konser full band dengan line array (Premium Large).</li>
             </ul>
             <p>Luas area dan kondisi lokasi juga berpengaruh. Tim akan memastikan kesesuaiannya saat konsultasi.</p>
+          </details>
+          <details>
+            <summary>Hitungan "per acara" itu maksimal berapa jam? Bagaimana kalau akad pagi lanjut resepsi siang?</summary>
+            <p>Tarif sound dan lighting dihitung per acara, bukan per jam. Batas durasi dan susunan akad plus resepsi di hari yang sama dibahas bersama tim saat konsultasi, jadi sebutkan jam mulai dan selesai tiap sesi lewat WhatsApp. Dengan begitu paket, kru, dan jadwal pemasangan bisa disesuaikan sejak awal.</p>
+          </details>
+          <details>
+            <summary>Kalau lokasi di luar Bantul (Sleman, Kota Jogja, Kulon Progo, Gunungkidul), bagaimana ongkirnya?</summary>
+            <p>Ongkir luar Bantul dihitung transparan sesuai jarak dan armada, disampaikan di awal sebelum DP, tanpa biaya tersembunyi. Cukup kirim alamat lokasi lewat WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Apakah bisa survei lokasi, misalnya jalan masuk gang sempit untuk genset? Apakah kru standby?</summary>
+            <p>Bisa. Tim membantu mengecek kelayakan akses dan kondisi listrik di lokasi sebelum hari H. Teknisi berjaga di lokasi, mengawal dari instalasi hingga acara selesai.</p>
           </details>
           <details>
             <summary>Apakah bisa menyewa genset, AC pelaminan, atau mistyfan secara terpisah?</summary>
@@ -727,6 +779,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261220c" defer></script>
+  <script src="assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>

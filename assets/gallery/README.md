@@ -23,6 +23,13 @@ Selama folder ini belum berisi foto, halaman otomatis menampilkan kartu akses ke
 
 ## Keterangan foto
 
-Keterangan bawaan setiap slot adalah *"Instalasi Sound System & Tata Cahaya — Dokumentasi LT Production"*. Bila ingin lebih spesifik, ubah teks `<figcaption>` slot terkait di `index.html` (bagian `id="gallery"`).
+Keterangan tiap foto ditulis di `captions.json` di folder ini, dengan nama file sebagai kunci. Foto yang keterangannya masih kosong tampil tanpa teks, jadi tidak ada keterangan kembar atau karangan.
 
-Gunakan keterangan berbasis perangkat atau situasi, misalnya *"Instalasi line array dan Genset 40 kVA — Dokumentasi LT Production"*. Jangan mencantumkan nama klien atau pasangan tanpa izin.
+```json
+{
+  "doc-01.webp": "Paket Silver (5.000W) + Lighting Minimalis — Resepsi tenda, Bantul",
+  "doc-02.webp": "Mixer digital Midas M32 dan monitor panggung — Gathering kantor"
+}
+```
+
+Isi dengan apa yang benar-benar terlihat di foto: nama paket, jenis acara, dan area. Contoh di atas hanya format. Jangan mencantumkan nama klien atau pasangan tanpa izin.

@@ -99,7 +99,7 @@ button, input { font: inherit; color: inherit; }
 .hero { padding: var(--s-7) 0 var(--s-8); border-bottom: var(--hair); }
 .hero-main { display: flex; flex-direction: column; gap: var(--s-5); }
 .eyebrow { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-accent-text); font-weight: 500; }
-.hero h1 { font-size: var(--fs-display); max-width: 17ch; }
+.hero h1 { font-size: clamp(1.875rem, 2.4vw + 1.1rem, 3rem); max-width: 22ch; }
 .lead { font-size: 1.0625rem; color: var(--c-muted); max-width: 58ch; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .facts {
@@ -340,7 +340,6 @@ button, input { font: inherit; color: inherit; }
   .genset-table td[data-label="Peruntukan"] { grid-column: 1 / -1; color: var(--c-muted); font-size: var(--fs-small); }
   .genset-table td[data-label="Ketentuan"] { grid-column: 1; font-family: var(--font-mono); font-size: 0.8125rem; }
   .genset-table td:last-child { grid-column: 2; text-align: right; }
-  .genset-table td.is-empty { display: none; }
 }
 
 .terms { margin-top: var(--s-6); display: grid; border-top: var(--hair); }
@@ -436,4 +435,28 @@ button, input { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- Penyempurnaan copy & UX ---------- */
+.router-help { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--c-muted); }
+
+.info-ok {
+  margin-top: var(--s-4); padding: 12px var(--s-4);
+  background: #E4EEE7; border: 1px solid #A9C4B3; border-left: 4px solid #2F6B4F;
+  font-size: 0.9375rem; color: #17382A;
+}
+
+.addon { border-left: 3px solid transparent; transition: background-color .15s, border-color .15s; }
+.addon.is-active { background: var(--c-surface); border-left-color: var(--c-accent); }
+
+.sum-example { font-size: 0.8125rem; color: var(--c-gold); }
+
+.plan-note {
+  margin-top: var(--s-3); padding: var(--s-3); font-size: 0.875rem; line-height: 1.5;
+  background: var(--c-gold-soft); border-left: 3px solid var(--c-gold); color: var(--c-text);
+}
+.plan-effect { margin-top: var(--s-3); font-size: 0.9375rem; color: var(--c-text); max-width: 52ch; }
+.plan-effect .mono { display: block; margin-bottom: 2px; font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-accent-text); }
+@media (min-width: 960px) {
+  .plan-lite { grid-template-columns: 8fr 4fr; }
 }
