@@ -2,11 +2,11 @@
 
 Folder ini berisi foto asli dokumentasi LT Production untuk bagian **Dokumentasi Lapangan** di halaman utama.
 
-Selama folder ini belum berisi foto, halaman otomatis menampilkan kartu akses ke Instagram `@LT.Production` dan galeri foto Google Maps basecamp. Tidak ada gambar rusak atau foto stok.
+Selama folder ini belum berisi foto, halaman otomatis menampilkan kartu akses ke Instagram `@ltproduction313` dan galeri foto Google Maps basecamp. Tidak ada gambar rusak atau foto stok.
 
 ## Cara menambahkan foto
 
-1. Simpan foto asli dari Instagram `@LT.Production` atau galeri Google Maps basecamp (unduh atau tangkapan layar resolusi penuh). Jangan memakai tautan langsung ke CDN Instagram karena alamatnya cepat kedaluwarsa.
+1. Simpan foto asli dari Instagram `@ltproduction313` atau galeri Google Maps basecamp (unduh atau tangkapan layar resolusi penuh). Jangan memakai tautan langsung ke CDN Instagram karena alamatnya cepat kedaluwarsa.
 2. Potong ke rasio **4:3** (disarankan 1200 × 900 px) dan simpan sebagai **WebP** (kualitas 75–82, idealnya di bawah 200 KB). Contoh dengan `cwebp`:
    ```bash
    cwebp -q 80 -resize 1200 900 foto-asli.jpg -o doc-01.webp

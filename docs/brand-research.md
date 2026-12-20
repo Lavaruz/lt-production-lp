@@ -10,7 +10,7 @@ Sumber: listing Google Maps (screenshot dari pemilik), logo/banner di listing, d
 |---|---|
 | Nama di Google Maps | Nasir LT pro |
 | Nama brand | LT Production / LT Pro |
-| Instagram | [@LT.Production](https://www.instagram.com/lt.production) (dari price list resmi; link awal dari pemilik: @ltproduction313) |
+| Instagram | [@ltproduction313](https://www.instagram.com/ltproduction313) (dikonfirmasi pemilik, Desember 2026; sebelumnya sempat tertulis @LT.Production dari price list) |
 | WhatsApp / Telepon | +62 857-4015-9888 |
 | Kategori Maps | Event Planner |
 | Jam buka (tercatat) | Sabtu 08.00–21.00 |

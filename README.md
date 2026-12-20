@@ -6,26 +6,30 @@ Website statis murni (HTML + CSS + Vanilla JS), tanpa proses build. Di-deploy le
 
 ## Isi halaman
 
+**Beranda (`index.html`)**
 1. Header: menu + tombol *Cek Ketersediaan*
-2. Hero: identitas layanan + direktori kebutuhan cepat (memilih preset simulasi)
-3. Simulasi kebutuhan & estimasi biaya (3 langkah, ringkasan langsung, saran Paket B + genset vs Paket Silver, pesan WhatsApp terstruktur)
-4. Daftar harga dua lapisan (tab Sound System, Lighting & Pendingin, Sewa Genset)
-5. Dokumentasi lapangan (foto asli dari `assets/gallery/`, dengan fallback ke Instagram & Google Maps)
-6. Prosedur pemesanan & pertimbangan teknis
-7. Tanya jawab + lokasi basecamp
+2. Hero: identitas layanan + kartu kebutuhan yang membuka halaman simulasi
+3. Daftar harga dua lapisan (tab Sound System, Lighting & Pendingin, Sewa Genset), dengan ilustrasi isi paket Lighting dan Pendukung Area Acara
+4. Dokumentasi lapangan (foto asli dari `assets/gallery/`, dengan fallback ke Instagram & Google Maps)
+5. Prosedur pemesanan, pertimbangan teknis, tanya jawab, dan lokasi basecamp
+
+**Bantu Pilih Paket (`simulasi.html`)**: alur pertanyaan (acara, jumlah tamu, hiburan, kondisi listrik dan lokasi, tambahan), dengan rekomendasi paket, estimasi biaya, saran Paket B + genset ke Paket Silver, dan pesan WhatsApp terstruktur baru muncul di akhir. Beranda tidak menampilkan solusi tersebut.
 
 Tidak ada testimoni, portofolio, atau angka klaim karangan. Semua harga dan ketentuan mengikuti price list resmi.
 
 ## Struktur folder
 
 ```
-index.html              Halaman utama (daftar harga statis, ramah SEO)
+index.html              Beranda (daftar harga statis, ramah SEO)
+simulasi.html           Halaman Bantu Pilih Paket (alur pertanyaan, rekomendasi di akhir)
 assets/css/tokens.css   Design token (warna, font, jarak)
 assets/css/styles.css   Style semua komponen
-assets/js/main.js       Tautan WhatsApp, simulasi, tab harga, galeri
+assets/js/main.js       Tautan WhatsApp, tab harga, galeri
+assets/js/simulasi.js   Alur pertanyaan dan perhitungan estimasi
 assets/gallery/         Foto dokumentasi asli (doc-01.webp … doc-06.webp) + README
 assets/img/             Logo, favicon, gambar share
 assets/img/lighting/    Ilustrasi perangkat lighting (background transparan)
+assets/img/support/     Ilustrasi AC dan Mistyfan (background transparan)
 docs/                   Riset brand dan design system
 scripts/                Pembuat gambar share (Open Graph)
 ```
@@ -35,7 +39,7 @@ scripts/                Pembuat gambar share (Open Graph)
 | Yang diubah | Di mana |
 |---|---|
 | Nomor WhatsApp | `WA_NUMBER` di `assets/js/main.js`, plus link `tel:` dan JSON-LD di `index.html` |
-| Harga | Daftar harga di `index.html` **dan** objek `SOUND`, `LIGHTING`, `GENSET`, `AC_PRICE`, `MISTY_PRICE` di `assets/js/main.js`. Keduanya harus sama. |
+| Harga | Daftar harga di `index.html` **dan** objek `SOUND`, `LIGHTING`, `GENSET`, `AC_PRICE`, `MISTY_PRICE` di `assets/js/simulasi.js`. Keduanya harus sama. |
 | Foto dokumentasi | Taruh `doc-01.webp` … `doc-06.webp` di `assets/gallery/` (lihat `assets/gallery/README.md`) |
 | Logo | `assets/img/logo-mark.svg` (header) dan `assets/img/logo.svg` (footer). Masih gambar ulang dari banner Google Maps; ganti dengan file logo asli bila ada. |
 

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bantu Pilih Paket | LT Production</title>
+  <meta name="description" content="Jawab beberapa pertanyaan singkat tentang acara Anda. LT Production merekomendasikan paket sound system, lighting, dan genset yang sesuai, lengkap dengan estimasi biaya.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0E0E10">
+  <link rel="canonical" href="https://lavaruz.github.io/lt-production-lp/simulasi.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="LT Production">
+  <meta property="og:title" content="Bantu Pilih Paket | LT Production">
+  <meta property="og:description" content="Ceritakan acara Anda, dapatkan rekomendasi paket dan estimasi biaya, lalu konfirmasi tanggal via WhatsApp.">
+  <meta property="og:url" content="https://lavaruz.github.io/lt-production-lp/simulasi.html">
+  <meta property="og:image" content="https://lavaruz.github.io/lt-production-lp/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261220h">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220h">
+</head>
+<body>
+  <a class="skip-link" href="#isi">Langsung ke isi</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="LT Production, kembali ke beranda">
+        <img src="assets/img/logo-mark.svg" alt="" width="34" height="31">
+        <span class="brand-word">LT PRODUCTION</span>
+      </a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="index.html#harga">Daftar Harga</a>
+        <a href="index.html#prosedur">Prosedur &amp; FAQ</a>
+        <a href="index.html#lokasi">Lokasi</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/6285740159888" data-wa-general target="_blank" rel="noopener">Cek Ketersediaan</a>
+    </div>
+  </header>
+
+  <main id="isi">
+    <section class="wizard-page" id="wizard-page" aria-labelledby="wz-title">
+      <div class="container grid-12">
+        <header class="wizard-intro">
+          <p class="eyebrow mono">Bantu Pilih Paket</p>
+          <h1 id="wz-title">Ceritakan acara Anda. Kami carikan perangkat yang pas.</h1>
+          <p class="lead">Jawab beberapa pertanyaan singkat. Di akhir, Anda mendapat rekomendasi paket, estimasi biaya, dan pesan WhatsApp yang sudah terisi.</p>
+          <a class="back-link" href="index.html">Kembali ke beranda</a>
+        </header>
+
+        <div class="wizard" id="wizard">
+          <noscript>
+            <p class="info-ok">Simulasi membutuhkan JavaScript. Anda tetap bisa melihat <a href="index.html#harga">daftar harga lengkap</a> atau <a href="https://wa.me/6285740159888">menghubungi kami lewat WhatsApp</a>.</p>
+          </noscript>
+
+          <div class="wizard-progress" id="wz-progress" hidden>
+            <p class="mono" id="wz-count"></p>
+            <div class="wz-bar" aria-hidden="true"><span id="wz-bar"></span></div>
+          </div>
+
+          <form id="wz-form" novalidate hidden>
+            <div id="wz-step"></div>
+            <div class="wz-nav">
+              <button type="button" class="btn btn-ghost" id="wz-back">Kembali</button>
+              <button type="submit" class="btn btn-primary" id="wz-next">Lanjut</button>
+            </div>
+          </form>
+
+          <section class="result" id="wz-result" aria-labelledby="res-title" hidden>
+            <div class="result-main">
+              <p class="label mono">Rekomendasi untuk acara Anda</p>
+              <h2 id="res-title" tabindex="-1"></h2>
+              <p class="res-why" id="res-why"></p>
+              <p class="info-ok" id="res-ok" role="status" hidden></p>
+              <div class="advisory" id="res-advisory" hidden>
+                <p>Lebih hemat nambah <strong class="mono">Rp 450.000</strong> ke <strong>Paket Silver (Rp 2.500.000)</strong>. Suara naik ke 5.000W, mixer Midas MR18, dan sudah langsung termasuk Genset 10 kVA.</p>
+                <button type="button" class="btn btn-ghost btn-sm" id="res-switch">Pakai Paket Silver</button>
+              </div>
+              <h3 class="label mono res-sub">Jawaban Anda</h3>
+              <ul class="answers" id="res-answers"></ul>
+              <div class="res-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="res-edit">Ubah jawaban</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="res-restart">Mulai dari awal</button>
+              </div>
+            </div>
+
+            <aside class="sim-summary" aria-labelledby="sum-title">
+              <div class="summary-inner">
+                <h3 id="sum-title" class="label mono">Ringkasan Estimasi</h3>
+                <ul class="sum-list" id="sum-list" aria-live="polite"></ul>
+                <div class="sum-total">
+                  <span>Total Estimasi Biaya</span>
+                  <strong class="mono" id="sum-total">Rp 0</strong>
+                </div>
+                <p class="sum-note mono" id="sum-ship" hidden>Belum termasuk ongkos kirim</p>
+                <p class="sum-dp mono">DP Kunci Tanggal: Rp 500.000</p>
+                <a class="btn btn-primary btn-block" id="sim-wa" href="https://wa.me/6285740159888" target="_blank" rel="noopener">Konfirmasi Tanggal via WhatsApp</a>
+                <p class="sum-fine">Estimasi berdasarkan daftar harga resmi. Tim kami akan mengonfirmasi ketersediaan tanggal dan kesesuaian perangkat dengan lokasi.</p>
+              </div>
+            </aside>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer-slim">
+    <div class="container foot-base mono">
+      <span>© <span data-year>2026</span> LT Production · Sound System · Lighting · Genset</span>
+      <span>Setiap hari, 08.00–21.00 WIB · WhatsApp 0857-4015-9888</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=20261220h" defer></script>
+  <script src="assets/js/simulasi.js?v=20261220h" defer></script>
+</body>
+</html>
