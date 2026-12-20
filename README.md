@@ -1,4 +1,4 @@
-# LT Production — Landing Page
+# LT Production, Landing Page
 
 Halaman konsultasi cepat untuk **LT Production**, penyedia sewa **sound system, lighting, dan genset** di Bantul, Daerah Istimewa Yogyakarta. Melayani pernikahan, lamaran, pengajian, rapat, gathering, gala dinner, semi-konser, hingga sewa genset satuan.
 

@@ -231,7 +231,7 @@
       if (!isGenset && s.genset) {
         powerHint.innerHTML = "";
         powerOk.hidden = false;
-        powerOk.textContent = "Paket ini sudah termasuk Genset " + s.genset + " kVA — aman untuk listrik rumah maupun area tenda.";
+        powerOk.textContent = "Paket ini sudah termasuk Genset " + s.genset + " kVA, aman untuk listrik rumah maupun area tenda.";
       } else if (!isGenset && val("power") === "need") {
         powerHint.innerHTML = "Genset 10 kVA (" + rupiah(GENSET[0].price) + ", durasi 8 jam) ditambahkan ke estimasi.";
       } else {

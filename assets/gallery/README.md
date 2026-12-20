@@ -27,8 +27,8 @@ Keterangan tiap foto ditulis di `captions.json` di folder ini, dengan nama file 
 
 ```json
 {
-  "doc-01.webp": "Paket Silver (5.000W) + Lighting Minimalis — Resepsi tenda, Bantul",
-  "doc-02.webp": "Mixer digital Midas M32 dan monitor panggung — Gathering kantor"
+  "doc-01.webp": "Paket Silver (5.000W) + Lighting Minimalis, Resepsi tenda, Bantul",
+  "doc-02.webp": "Mixer digital Midas M32 dan monitor panggung, Gathering kantor"
 }
 ```
 

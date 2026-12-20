@@ -1,4 +1,4 @@
-# Design System — LT Production
+# Design System: LT Production
 
 Arah: *Swiss-grid editorial / technical specification sheet*. Halaman harus terasa seperti katalog teknis rumah produksi, bukan template SaaS. Semua nilai tersedia sebagai CSS variable di `assets/css/tokens.css`.
 

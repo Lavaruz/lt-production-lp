@@ -1,4 +1,4 @@
-# Riset Brand — LT Production (LT Pro)
+# Riset Brand: LT Production (LT Pro)
 
 Tanggal riset: 21 November 2026
 
