@@ -541,3 +541,14 @@ button, input { font: inherit; color: inherit; }
 .gear-white .gear-img img { filter: drop-shadow(0 1px 2px rgba(26, 26, 24, 0.28)); }
 @media (max-width: 899px) { html { scroll-padding-top: calc(var(--header-h) + 76px); } }
 .wizard-page.is-result .wizard-intro { display: none; }
+
+/* Pendukung Area Acara: dua kartu simetris, harga dan tombol sejajar di dasar kartu */
+.support-item { height: 100%; }
+.support-item .gear { margin-top: var(--s-3); }
+.support-item .gear-desc { min-height: calc(3 * 1.35em); }
+.support-item .plan-buy {
+  margin-top: auto; padding-top: var(--s-4);
+  flex-direction: row; align-items: center; justify-content: space-between; text-align: left;
+}
+.support-item .gear + .plan-buy { margin-top: auto; }
+.support-item .gear { margin-bottom: var(--s-4); }
