@@ -1,69 +1,58 @@
-# Design System — LT Pro Landing Page
+# Design System — LT Production
 
-Semua nilai di bawah ini tersedia sebagai CSS variable di `assets/css/tokens.css`.
+Arah: *Swiss-grid editorial / technical specification sheet*. Halaman harus terasa seperti katalog teknis rumah produksi, bukan template SaaS. Semua nilai tersedia sebagai CSS variable di `assets/css/tokens.css`.
 
 ## Prinsip
 
-1. **Jelas dulu, baru cantik.** Orang harus paham "ini sewa sound untuk nikahan, harganya segini, pesan lewat WA" dalam 5 detik.
-2. **Satu aksi utama.** Tombol merah = chat WhatsApp. Aksi lain memakai tombol garis.
-3. **Ramah HP.** Mayoritas pembeli membuka dari Instagram/WA di HP. Desain mulai dari layar 360px.
-4. **Warna dari logo.** Merah LT, emas PRO, hitam latar logo.
+1. **Struktur dari garis, bukan dari bayangan.** Pemisah memakai garis tipis `1px`. Tidak ada drop shadow, gradien, atau glassmorphism.
+2. **Satu aksen, dipakai disiplin.** Deep Brass hanya untuk tombol aksi utama, indikator aktif, dan penanda penting (mis. "Termasuk Genset").
+3. **Angka rata kolom.** Harga, watt, kVA, dan label teknis memakai monospace dengan `tabular-nums`.
+4. **Asimetris.** Grid 12 kolom di desktop: judul section 3/8, hero 7/4, simulasi 7/5, prosedur 7/4.
+5. **Ramah HP.** Didesain mulai 360px. Tabel genset menjadi daftar, simulasi punya ringkasan mini yang menempel di bawah layar.
+6. **Tanpa emoji dan tanpa grid ikon-dalam-lingkaran.**
 
 ## Warna
 
 | Token | Nilai | Pakai untuk |
 |---|---|---|
-| `--c-red` | `#D62A1E` | Tombol utama, aksen, ikon |
-| `--c-red-dark` | `#B01F15` | Hover tombol |
-| `--c-gold` | `#D4A72C` | Label, harga di latar gelap, badge "Paling Laris" |
-| `--c-gold-soft` | `#F6EBC8` | Latar badge terang |
-| `--c-ink` | `#0E0E10` | Latar gelap (hero, footer), teks utama |
-| `--c-ink-2` | `#1B1B1F` | Kartu di latar gelap |
-| `--c-text` | `#24242A` | Teks isi |
-| `--c-muted` | `#5E5E68` | Teks pendukung |
-| `--c-line` | `#E6E3DC` | Garis, border |
-| `--c-bg` | `#FFFFFF` | Latar utama |
-| `--c-bg-soft` | `#F7F5F0` | Latar section selang-seling |
-| `--c-wa` | `#25D366` | Tombol WhatsApp melayang saja |
+| `--c-bg` | `#F6F5F1` | Latar utama (warm alabaster) |
+| `--c-surface` | `#FFFFFF` | Kartu harga, input terpilih |
+| `--c-surface-2` | `#ECEAE3` | Section selang-seling |
+| `--c-ink-block` | `#161614` | Panel ringkasan estimasi, footer |
+| `--c-text` | `#1A1A18` | Teks utama |
+| `--c-muted` | `#57564F` | Teks sekunder |
+| `--c-line` | `#DDDAD0` | Garis hairline |
+| `--c-accent` | `#A65E1E` | Aksen Deep Brass (tombol utama, indikator aktif) |
+| `--c-accent-hover` | `#8A4C16` | Hover tombol utama |
+| `--c-accent-on-dark` | `#D9965A` | Teks aksen kecil di atas blok gelap |
 
-Kontras teks: `--c-text` di putih 15:1, putih di `--c-red` 5,2:1, `--c-gold` di `--c-ink` 9:1.
+Kontras (WCAG AA): putih di `#A65E1E` ±4,9:1; `#A65E1E` di `#F6F5F1` ±4,5:1; `#D9965A` di `#161614` ±7,3:1; `#57564F` di `#F6F5F1` ±6,8:1.
+
+Logo asli (LT merah, PRO emas) tetap dipakai apa adanya sebagai identitas brand, terpisah dari aksen UI.
 
 ## Tipografi
 
-Font: **Plus Jakarta Sans** (Google Fonts), cadangan system-ui.
+- **Plus Jakarta Sans** 400–700 untuk heading dan UI. Judul besar `letter-spacing: -0.02em`.
+- **IBM Plex Mono** 400–600 untuk harga, kapasitas, nomor langkah, dan label section, dengan `font-variant-numeric: tabular-nums`.
 
-| Token | Ukuran | Pakai untuk |
-|---|---|---|
-| `--fs-display` | clamp(2rem, 5vw + 1rem, 3.5rem) | Judul hero |
-| `--fs-h2` | clamp(1.6rem, 2.5vw + 1rem, 2.4rem) | Judul section |
-| `--fs-h3` | 1.25rem | Judul kartu |
-| `--fs-body` | 1.0625rem (17px) | Teks isi, sedikit lebih besar supaya nyaman dibaca orang tua |
-| `--fs-small` | 0.875rem | Catatan |
-
-Tebal: 400 isi, 600 label, 800 judul. Tinggi baris isi 1.65.
-
-## Jarak & bentuk
-
-- Skala jarak: 4, 8, 12, 16, 24, 32, 48, 64, 96 px (`--s-1` … `--s-9`)
-- Lebar konten maks 1120px, gutter samping 16px (HP) / 24px (desktop)
-- Radius: 10px (tombol, input), 16px (kartu), 999px (chip)
-- Bayangan hanya satu tingkat: `--shadow` untuk kartu yang menonjol (paket populer)
+| Token | Ukuran |
+|---|---|
+| `--fs-display` | clamp(2rem, 3.4vw + 1rem, 3.5rem) |
+| `--fs-h2` | clamp(1.625rem, 1.6vw + 1rem, 2.375rem) |
+| `--fs-h3` | 1.125rem |
+| `--fs-body` | 1rem |
 
 ## Komponen
 
-- **Tombol utama** `.btn.btn-primary`: merah, ikon WA, min tinggi 48px (target sentuh)
-- **Tombol garis** `.btn.btn-ghost`
-- **Chip** `.chip`: poin kepercayaan singkat
-- **Kartu layanan** `.card`
-- **Kartu paket** `.plan` dan `.plan.is-popular`
-- **Tabel harga** `.price-table` (berubah jadi daftar di HP)
-- **Langkah** `.steps`
-- **FAQ** memakai `<details>` bawaan browser, tanpa JavaScript
-- **WA melayang** `.wa-float`, selalu terlihat di pojok kanan bawah
+- **Tombol** `.btn-primary` (brass), `.btn-ghost` (garis gelap), `.btn-dark` (garis di footer). Sudut 2px, tinggi minimal 40–48px.
+- **Router hero** `.router`: daftar bernomor berbatas garis, memilih preset simulasi.
+- **Opsi simulasi** `.opt`: baris radio berbatas garis, terpilih ditandai garis aksen kiri.
+- **Kartu paket** `.plan`: baris spesifikasi 3 kolom + `<details>` rincian perangkat.
+- **Tabel genset** `.genset-table`: tabel di desktop, daftar 2 kolom di HP.
+- **FAQ** `<details>` bawaan browser, tanpa JavaScript.
 
 ## Aksesibilitas
 
-- Semua tombol dan tautan punya teks yang jelas, ikon diberi `aria-hidden`
-- Fokus keyboard terlihat (`outline` emas)
-- Menghormati `prefers-reduced-motion`
-- Bahasa halaman `lang="id"`
+- Tab harga memakai pola ARIA tablist (panah kiri/kanan, Home/End). Tanpa JavaScript semua panel tampil.
+- Ringkasan estimasi memakai `aria-live` agar perubahan dibacakan.
+- Fokus keyboard terlihat (outline brass), menghormati `prefers-reduced-motion`.

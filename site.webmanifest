@@ -1,12 +1,12 @@
 {
-  "name": "LT Pro — Sound System, Genset & Lighting",
-  "short_name": "LT Pro",
-  "description": "Sewa sound system, genset, dan lampu untuk pernikahan di Bantul dan Yogyakarta.",
+  "name": "LT Production — Sound System, Lighting & Genset",
+  "short_name": "LT Production",
+  "description": "Sewa sound system, lighting, dan genset untuk berbagai skala acara di Bantul dan Daerah Istimewa Yogyakarta.",
   "lang": "id",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0e0e10",
-  "theme_color": "#0e0e10",
+  "background_color": "#F6F5F1",
+  "theme_color": "#F6F5F1",
   "icons": [
     { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },

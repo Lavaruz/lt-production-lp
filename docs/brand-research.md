@@ -56,56 +56,14 @@ Catatan: logo di price list berbentuk lingkaran (LT merah, PRO emas, cincin mera
 - Tidak ada website, marketplace, atau artikel yang membahas LT Production.
 - Tidak ditemukan portofolio atau ulasan.
 
-Semua data di bawah ini yang ditandai **DUMMY** perlu dicek dan diganti pemilik.
+## 4. Pembaruan Desember 2026 (overhaul)
 
-## 3. Riset pasar (pembanding harga Jogja, sebelum ada price list resmi)
+Positioning, struktur halaman, dan daftar konten dummy versi pertama (Nov 2026) sudah tidak berlaku. Halaman kini mengikuti spesifikasi overhaul:
 
-Pembanding dari halaman sewa sound di Jogja (soundjogja.com, catatan: situs itu menyebut kontennya hanya contoh, jadi angkanya dipakai sebagai patokan kasar saja):
+- **Positioning:** penyedia sewa sound system, lighting, dan genset untuk berbagai skala acara (pernikahan, lamaran, pengajian, rapat, gathering, gala dinner, semi-konser, sewa genset satuan), bukan hanya pernikahan.
+- **Nada bahasa:** formal, profesional, tenang, lugas.
+- **SOP resmi:** DP tetap Rp 500.000 untuk mengunci tanggal; sound & lighting dihitung per acara; genset satuan 8 jam termasuk solar & kru; lokasi luar Bantul konfirmasi biaya kirim dulu via WhatsApp; loading H-1 atau hari H sesuai kesepakatan.
+- **Jam layanan:** setiap hari, 08.00–21.00 WIB (dikonfirmasi pemilik).
+- **Konten dummy dihapus seluruhnya:** portofolio ilustrasi, testimoni karangan, angka "200+ acara", "sejak 2018", serta SOP lama "DP 30%". Dokumentasi kini memakai foto asli di `assets/gallery/` (lihat README di folder itu).
 
-| Kelas | Isi umum | Kisaran |
-|---|---|---|
-| ±2.000 W indoor / akad | 2 speaker aktif, mixer, 2 mic | Rp 0,8–1,5 jt |
-| ±2.000 W pengajian / aqiqah | + subwoofer, + mic | Rp 1,2–1,8 jt |
-| ±2.000 W outdoor mini | + lighting, + operator | Rp 2–3,5 jt |
-| ±5.000 W resepsi outdoor | 4–6 speaker, 2–4 sub, digital mixer, operator | Rp 4–6,5 jt / hari |
-| Tambahan lighting panggung | | + Rp 1–3 jt |
-| Tambahan genset 10.000 W | | + Rp 1,5–2,5 jt |
-
-Pola jualan pesaing: paket berdasarkan watt dan jenis acara, add-on (genset, lighting, mic), operator standby, "bisa indoor & outdoor", one-stop (sound + lampu + genset).
-
-## 4. Positioning
-
-**Siapa pembelinya:** calon pengantin dan keluarga (sering orang tua) yang menggelar hajatan di rumah atau gedung di Bantul dan sekitarnya. Mereka tidak paham teknis watt atau mixer. Yang mereka takutkan: suara MC putus, mic berdenging, listrik anjlok saat resepsi, lampu kurang terang untuk foto.
-
-**Janji utama:** "Satu vendor untuk suara, listrik, dan lampu. Acara lancar dari akad sampai selesai."
-
-**Pembeda LT Pro (dari layanan yang ada):**
-1. Tiga layanan dalam satu tim: sound, genset, lighting. Tidak perlu koordinasi banyak vendor.
-2. Genset sendiri, jadi listrik rumah tidak anjlok.
-3. Warga lokal Bantul: dekat, cepat datang, paham lokasi kampung.
-
-**Nada bahasa:** sopan, hangat, sederhana. Pakai "Anda/Bapak/Ibu", hindari istilah teknis; kalau terpaksa (watt, kVA), beri penjelasan singkat.
-
-## 5. Struktur halaman
-
-1. Hero: janji utama + tombol WhatsApp + poin kepercayaan
-2. Masalah yang sering terjadi di hajatan (dan solusinya)
-3. Layanan: Sound, Genset, Lighting
-4. Daftar harga: 3 paket + tambahan + sewa genset
-5. Portofolio acara
-6. Cara pesan (4 langkah)
-7. Testimoni
-8. Area layanan
-9. FAQ
-10. Ajakan terakhir + kontak + peta
-
-Setiap tombol WhatsApp membawa pesan otomatis sesuai paket yang dipilih, supaya calon pembeli tidak bingung harus menulis apa.
-
-## 6. Daftar data DUMMY (wajib dicek pemilik)
-
-- Semua portofolio (nama lokasi, tanggal) dan gambarnya (masih ilustrasi)
-- Semua testimoni (nama dan isi)
-- Angka "200+ acara" dan "sejak 2018"
-- Jam buka setiap hari (yang tercatat di Maps baru hari Sabtu)
-- Area layanan
-- Logo SVG di website adalah gambar ulang dari banner Maps, sebaiknya diganti file logo asli
+Masih perlu dari pemilik: file logo asli (logo SVG di repo masih gambar ulang dari banner Maps) dan foto dokumentasi asli.

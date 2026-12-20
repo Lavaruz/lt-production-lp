@@ -1,35 +1,41 @@
-/* Design tokens — LT Pro. Lihat docs/design-system.md */
+/* Design tokens — LT Production. Lihat docs/design-system.md */
 :root {
-  /* Warna brand */
-  --c-red: #d62a1e;
-  --c-red-dark: #b01f15;
-  --c-red-soft: #fdecea;
-  --c-gold: #d4a72c;
-  --c-gold-soft: #f6ebc8;
-  --c-ink: #0e0e10;
-  --c-ink-2: #1b1b1f;
-  --c-ink-line: #2c2c33;
+  /* Permukaan */
+  --c-bg: #F6F5F1;          /* Warm alabaster, latar utama */
+  --c-surface: #FFFFFF;     /* Kartu / input */
+  --c-surface-2: #ECEAE3;   /* Pemisah halus, section selang-seling */
+  --c-ink-block: #161614;   /* Blok kontras tinggi: ringkasan estimasi, footer */
+  --c-ink-line: #34332E;    /* Garis di atas blok gelap */
 
-  /* Warna netral */
-  --c-text: #24242a;
-  --c-muted: #5e5e68;
-  --c-muted-dark: #b4b4bd;
-  --c-line: #e6e3dc;
-  --c-bg: #ffffff;
-  --c-bg-soft: #f7f5f0;
-  --c-wa: #25d366;
+  /* Teks */
+  --c-text: #1A1A18;
+  --c-muted: #57564F;
+  --c-on-dark: #F6F5F1;
+  --c-on-dark-muted: #B3B1A7;
+
+  /* Garis */
+  --c-line: #DDDAD0;
+
+  /* Aksen tunggal: Deep Brass */
+  --c-accent: #A65E1E;
+  --c-accent-hover: #8A4C16;
+  --c-accent-on-dark: #D9965A;  /* versi terang untuk teks kecil di blok gelap (kontras AA) */
+  --c-accent-soft: #F3E6D6;
 
   /* Tipografi */
-  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --fs-display: clamp(2rem, 4.2vw + 1rem, 3.4rem);
-  --fs-h2: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
-  --fs-h3: 1.25rem;
-  --fs-body: 1.0625rem;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fs-display: clamp(2rem, 3.4vw + 1rem, 3.5rem);
+  --fs-h2: clamp(1.625rem, 1.6vw + 1rem, 2.375rem);
+  --fs-h3: 1.125rem;
+  --fs-body: 1rem;
   --fs-small: 0.875rem;
-  --lh-tight: 1.15;
-  --lh-body: 1.65;
+  --fs-micro: 0.75rem;
+  --lh-tight: 1.1;
+  --lh-body: 1.6;
+  --track-tight: -0.02em;
 
-  /* Jarak */
+  /* Jarak (kelipatan 4) */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -40,20 +46,16 @@
   --s-8: 64px;
   --s-9: 96px;
 
-  /* Bentuk */
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-pill: 999px;
-  --shadow: 0 12px 32px -12px rgba(14, 14, 16, 0.25);
+  /* Bentuk: sudut tegas, tanpa bayangan */
+  --r: 2px;
+  --hair: 1px solid var(--c-line);
 
   /* Layout */
-  --container: 1120px;
-  --gutter: 16px;
-  --header-h: 68px;
+  --container: 1200px;
+  --gutter: 20px;
+  --header-h: 64px;
 }
 
 @media (min-width: 768px) {
-  :root {
-    --gutter: 24px;
-  }
+  :root { --gutter: 32px; }
 }
