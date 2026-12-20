@@ -25,6 +25,7 @@ assets/css/styles.css   Style semua komponen
 assets/js/main.js       Tautan WhatsApp, simulasi, tab harga, galeri
 assets/gallery/         Foto dokumentasi asli (doc-01.webp … doc-06.webp) + README
 assets/img/             Logo, favicon, gambar share
+assets/img/lighting/    Ilustrasi perangkat lighting (background transparan)
 docs/                   Riset brand dan design system
 scripts/                Pembuat gambar share (Open Graph)
 ```

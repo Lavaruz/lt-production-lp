@@ -460,3 +460,29 @@ button, input { font: inherit; color: inherit; }
 @media (min-width: 960px) {
   .plan-lite { grid-template-columns: 8fr 4fr; }
 }
+
+/* ---------- Isi paket lighting (ilustrasi perangkat) ---------- */
+.gear { margin-top: var(--s-1); }
+.plan-lite { row-gap: var(--s-3); }
+.gear-title { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin-bottom: var(--s-2); }
+.gear-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--s-2); }
+.gear-item {
+  position: relative; display: flex; flex-direction: column; gap: 2px;
+  padding: 6px; background: var(--c-bg); border: var(--hair); min-width: 0;
+}
+.gear-img { display: grid; place-items: center; height: 84px; margin-bottom: 6px; }
+.gear-img img { max-width: 100%; max-height: 84px; width: auto; height: auto; object-fit: contain; }
+.gear-count {
+  position: absolute; top: 6px; left: 6px; z-index: 1;
+  padding: 1px 6px; background: var(--c-ink-block); color: var(--c-gold);
+  font-size: 0.6875rem; font-weight: 600; line-height: 1.5;
+}
+.gear-name { font-weight: 600; font-size: 0.78125rem; line-height: 1.25; }
+.gear-desc { font-size: 0.75rem; line-height: 1.35; color: var(--c-muted); }
+.illus-note { margin-top: var(--s-3); margin-bottom: var(--s-2); font-size: 0.8125rem; color: var(--c-muted); }
+@media (min-width: 960px) {
+  .plan-lite .plan-head { grid-column: 1; grid-row: 1; }
+  .plan-lite .plan-buy { grid-column: 2; grid-row: 1; }
+  .plan-lite .gear { grid-column: 1 / -1; grid-row: 2; }
+  .gear-list { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 760px; }
+}
