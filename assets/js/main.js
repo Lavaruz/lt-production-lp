@@ -229,6 +229,12 @@
         powerHint.innerHTML = "";
       }
 
+      // Penanda opsi terpilih untuk browser yang belum mendukung :has()
+      form.querySelectorAll(".opt").forEach(function (o) {
+        var input = o.querySelector("input");
+        o.classList.toggle("is-checked", !!(input && input.checked));
+      });
+
       setQtyUI("ac");
       setQtyUI("misty");
 

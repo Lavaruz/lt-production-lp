@@ -165,6 +165,7 @@ button, input { font: inherit; color: inherit; }
 .opt input { grid-row: 1 / span 2; margin: 3px 0 0; accent-color: var(--c-accent); width: 16px; height: 16px; }
 .opt-main { font-weight: 600; font-size: 0.9375rem; line-height: 1.35; }
 .opt-meta { grid-column: 2; font-size: 0.8125rem; color: var(--c-muted); }
+.opt.is-checked { background: var(--c-surface); box-shadow: inset 3px 0 0 var(--c-accent); }
 .opt:has(input:checked) { background: var(--c-surface); box-shadow: inset 3px 0 0 var(--c-accent); }
 @media (min-width: 640px) {
   .options-2 { grid-template-columns: 1fr 1fr; }
