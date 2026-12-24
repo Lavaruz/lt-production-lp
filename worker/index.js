@@ -1,6 +1,6 @@
 /**
  * Worker LT Production.
- * - /, /simulasi.html : HTML untuk browser, Markdown bila diminta lewat Accept: text/markdown
+ * - /, /simulasi.html, /sewa-*.html : HTML untuk browser, Markdown bila diminta lewat Accept: text/markdown
  * - /mcp              : server MCP (hanya baca, tanpa login)
  * - /a2a              : agen A2A dengan rekomendasi yang sama
  * - /api/rekomendasi  : rekomendasi paket dan estimasi biaya (POST JSON)
@@ -18,6 +18,9 @@ import { wantsMarkdown } from "./accept.js";
 const PAGES = {
   "/": { html: "/index.html", md: "/index.md" },
   "/simulasi.html": { html: "/simulasi.html", md: "/simulasi.md" },
+  "/sewa-sound-system.html": { html: "/sewa-sound-system.html", md: "/sewa-sound-system.md" },
+  "/sewa-lighting.html": { html: "/sewa-lighting.html", md: "/sewa-lighting.md" },
+  "/sewa-genset.html": { html: "/sewa-genset.html", md: "/sewa-genset.md" },
 };
 const MAX_BODY = 16 * 1024;
 const ENDPOINTS = {

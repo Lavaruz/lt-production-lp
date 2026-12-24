@@ -8,11 +8,12 @@ Sumber: listing Google Maps (screenshot dari pemilik), logo/banner di listing, d
 
 | Data | Isi |
 |---|---|
-| Nama di Google Maps | Nasir LT pro |
+| Nama di Google Maps | LT production (dicek 24 Des 2026; sebelumnya "Nasir LT pro") |
 | Nama brand | LT Production / LT Pro |
 | Instagram | [@ltproduction313](https://www.instagram.com/ltproduction313) (dikonfirmasi pemilik, Desember 2026; sebelumnya sempat tertulis @LT.Production dari price list) |
 | WhatsApp / Telepon | +62 857-4015-9888 |
-| Kategori Maps | Event Planner |
+| Kategori Maps | Agen Properti (dicek 24 Des 2026, perlu diperbaiki pemilik; sebelumnya Event Planner) |
+| Place ID Maps | `ChIJDw90mF5Vei4RS-qz17tAgSE`, koordinat -7.8906528, 110.3382235 |
 | Jam buka (tercatat) | Sabtu 08.00–21.00 |
 | Alamat | Bogoran RT 02, Bogoran, Trirenggo, Kec. Bantul, Kab. Bantul, DI Yogyakarta 55714 |
 | Lokasi | Dekat RSUD Panembahan Senopati, Bantul |

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { cari, hasilMarkdown } from "../worker/cari.js";
+import { LAYANAN, halamanLayanan } from "../scripts/layanan.mjs";
 import { wantsMarkdown } from "../worker/accept.js";
 
 const katalog = createRequire(import.meta.url)("../assets/js/katalog.js");
@@ -63,4 +64,20 @@ test("pencarian mengurutkan bagian yang cocok", () => {
   assert.equal(cari(b, "berapa harga genset?")[0].judul, "Sewa Genset");
   assert.deepEqual(cari(b, "zzz"), []);
   assert.match(hasilMarkdown("zzz", []), /^# Search results\n/);
+});
+
+test("halaman layanan lengkap, harganya sama dengan katalog, dan terdaftar", () => {
+  const baca = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+  const harga = katalog.daftarHarga();
+  const isi = { sound: harga.sound_system, lighting: [...harga.lighting, ...harga.pendingin], genset: harga.genset };
+  for (const l of LAYANAN) {
+    const hal = halamanLayanan(l, html, "https://contoh.id/", katalog);
+    const pesan = [...hal.matchAll(/data-wa-item="([^"]*)"/g)].map((m) => m[1]);
+    assert.equal(pesan.length, isi[l.panel].length, l.file);
+    for (const it of isi[l.panel]) assert.ok(pesan.some((p) => p.startsWith(`${it.nama} (${katalog.rupiah(it.harga)}`)), it.nama);
+    assert.ok(hal.includes(`<strong>${katalog.rupiah(Math.min(...isi[l.panel].filter((i) => i.nama !== "Mistyfan").map((i) => i.harga)))}</strong>`), l.file);
+    JSON.parse(hal.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.equal((hal.match(/<div\b/g) || []).length, (hal.match(/<\/div>/g) || []).length, l.file);
+    for (const p of ["sitemap.xml", "worker/index.js", "wrangler.jsonc"]) assert.ok(baca(p).includes(`/${l.file}.html`), `${l.file} belum ada di ${p}`);
+  }
 });

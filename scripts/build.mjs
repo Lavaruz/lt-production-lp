@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import TurndownService from "turndown";
 import gfm from "turndown-plugin-gfm";
+import { LAYANAN, halamanLayanan, ringkas } from "./layanan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -46,7 +47,7 @@ const td = new TurndownService({ headingStyle: "atx", bulletListMarker: "-", cod
 td.use(gfm.gfm);
 td.remove(["script", "style", "noscript", "button", "figure"]);
 td.addRule("gambar", { filter: "img", replacement: () => "" });
-td.addRule("tersembunyi", { filter: (n) => n.hasAttribute("hidden") || n.getAttribute("aria-hidden") === "true" || /\bsection-index\b/.test(n.className), replacement: () => "" });
+td.addRule("tersembunyi", { filter: (n) => n.hasAttribute("hidden") || n.getAttribute("aria-hidden") === "true" || /\b(section-index|service-more|back-link)\b/.test(n.className), replacement: () => "" });
 td.addRule("aksi", {
   // Tombol "Pilih Paket Ini" dan sejenisnya tidak berarti di Markdown; nomor WhatsApp ditulis sekali di akhir.
   filter: (n) => n.nodeName === "A" && (n.hasAttribute("data-wa-item") || n.hasAttribute("data-wa-general")),
@@ -99,15 +100,16 @@ function bagianDari(md, url, judulHalaman) {
 }
 
 const photos = new Set(readdirSync(join(root, "assets/gallery")));
-function page(name, mdName, url, mdExtra = "") {
-  let html = withSite(read(name));
+function page(name, mdName, url, mdExtra = "", sumber = read(name)) {
+  let html = withSite(sumber);
   // Slot galeri yang fotonya belum ada dibuang, supaya browser tidak meminta berkas yang tidak ada (404 di konsol).
   html = html.replace(/[ \t]*<figure class="shot" data-src="assets\/gallery\/([^"]+)" hidden><\/figure>\n/g, (m, f) => (photos.has(f) ? m : ""));
   html = html.replace("</head>", `${Object.entries(PENCARIAN).map(([k, v]) => `  <meta name="agent:${k}" content="${v}">\n`).join("")}  <link rel="alternate" type="text/markdown" href="/${mdName}">\n</head>`);
   write(name, html);
   const md = toMarkdown(html, url) + mdExtra;
   write(mdName, md);
-  indeks.push(...bagianDari(md, url, title(html)));
+  // Harga dan lokasi di halaman layanan disalin dari beranda, jadi cukup sekali di indeks.
+  indeks.push(...bagianDari(md, url, title(html)).filter((b) => !indeks.some((x) => x.judul === b.judul && x.isi === b.isi)));
 }
 
 const kontak = `
@@ -125,6 +127,8 @@ Kirim \`POST ${SITE}api/rekomendasi\` dengan isi JSON, atau panggil alat \`rekom
 
 ${Object.entries(contoh).map(([k, v]) => `- \`${k}\`: ${v.description}`).join("\n")}
 ${kontak}`);
+
+for (const l of LAYANAN) page(`${l.file}.html`, `${l.file}.md`, `${SITE}${l.file}.html`, kontak, halamanLayanan(l, read("index.html"), SOURCE_URL, katalog));
 
 write("search-index.json", indeks);
 
@@ -230,6 +234,7 @@ Basecamp di Bogoran RT 02, Trirenggo, Bantul, DI Yogyakarta. Setiap hari 08.00-2
 
 - [Beranda](${SITE}index.md): daftar harga lengkap, prosedur pemesanan, tanya jawab, dan lokasi
 - [Bantu Pilih Paket](${SITE}simulasi.md): rekomendasi paket dan estimasi biaya
+${LAYANAN.map(ringkas).map((l) => `- [${l.nama}](${SITE}${l.md}): ${l.isi}`).join("\n")}
 
 ## Untuk agen AI
 
