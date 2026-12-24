@@ -11,7 +11,7 @@ Situs ini memerlukan Cloudflare Workers. GitHub Pages tidak bisa mengirim header
    ```
    Deploy sengaja gagal bila ini masih kosong, supaya canonical dan sitemap tidak salah alamat.
 3. Di dashboard Cloudflare: **Workers & Pages → Create → Import a repository**, pilih repo ini. Build command dikosongkan, deploy command `npx wrangler deploy`. Setelah itu setiap push ke `main` otomatis terbit. Alternatif dari komputer: `npx wrangler login`, lalu `npm run deploy`.
-4. Di Worker-nya: **Settings → Domains & Routes → Add → Custom domain**, isi domain yang sama dengan `siteUrl`.
+4. Domain dipasang otomatis dari `routes` di `wrangler.jsonc`, asalkan domain sudah berstatus **Active** di Cloudflare. Bila domain berganti, ubah juga di sana.
 
 ## Setelan domain di Cloudflare
 

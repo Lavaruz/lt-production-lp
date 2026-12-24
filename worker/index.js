@@ -100,6 +100,10 @@ async function rekomendasi(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.href, 308);
+    }
     if (url.pathname === "/index.html") {
       url.pathname = "/";
       return Response.redirect(url.href, 301);

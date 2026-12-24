@@ -3,6 +3,12 @@
   "name": "lt-production-lp",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-15",
+  // Domain dan sertifikat dipasang otomatis saat deploy. www dialihkan ke domain utama oleh Worker.
+  "routes": [
+    { "pattern": "ltproduction.id", "custom_domain": true },
+    { "pattern": "www.ltproduction.id", "custom_domain": true }
+  ],
+  "workers_dev": false,
   // Dijalankan otomatis oleh `wrangler dev` dan `wrangler deploy`.
   "build": { "command": "npm run build" },
   "assets": {
