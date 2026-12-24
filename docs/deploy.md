@@ -41,16 +41,19 @@ Situs ini memerlukan Cloudflare Workers. GitHub Pages tidak bisa mengirim header
 | Markdown | `worker/index.js`, isi dari `scripts/build.mjs` |
 | API Catalog | `/.well-known/api-catalog`, API di `/api/` |
 | MCP Server Card | `/.well-known/mcp/server-card.json`, server di `/mcp` |
+| A2A Agent Card | `/.well-known/agent-card.json`, agen di `/a2a` |
 | Agent Skills | `agent/skills/` |
 | WebMCP | `assets/js/webmcp.js` |
 | ARD | `/.well-known/ai-catalog.json` |
 | DNS-AID | Record DNS di atas, perlu domain sendiri |
 
-Sengaja tidak dibuat:
+Sengaja tidak dibuat (akan tetap tampil "fail" atau netral di hasil pindai, tetapi di luar skor):
 
 - **OAuth, Protected Resource, auth.md**: situs ini tidak punya login. Menurut dokumentasi pemindai, ketiganya tidak masuk skor persentase. Memasang metadata palsu akan menyesatkan agen.
+- **Search for Agents, Personal Agent Protocol**: hanya informasi, tidak masuk skor.
 - **Web Bot Auth**: untuk situs yang mengirim bot. Hanya informasi, tidak masuk skor.
-- **A2A Agent Card**: cek opsional untuk situs yang menjalankan agen sendiri.
-- **Commerce (x402, MPP, UCP, ACP)**: untuk pembayaran oleh agen. Hanya dinilai bila pemindai menganggap situs ini toko online.
+- **Commerce (x402, MPP, UCP, ACP)**: untuk pembayaran oleh agen. Pindaian 24 Desember 2026 menandai situs ini "not a commerce site", jadi tidak dinilai.
+
+Selain persentase, pemindai memberi level 0 sampai 5. Tanpa login atau Web Bot Auth, situs ini diperkirakan berhenti di level 4, karena level 5 mensyaratkan salah satunya.
 
 Kebijakan di `robots.txt`: bot AI boleh membaca situs dan memakainya untuk menjawab (`ai-input=yes`), tetapi tidak untuk melatih model (`ai-train=no`). Nilainya boleh diganti tanpa memengaruhi cek.

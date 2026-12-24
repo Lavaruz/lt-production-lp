@@ -2,7 +2,7 @@
 
 Halaman konsultasi cepat untuk **LT Production**, penyedia sewa **sound system, lighting, dan genset** di Bantul, Daerah Istimewa Yogyakarta. Melayani pernikahan, lamaran, pengajian, rapat, gathering, gala dinner, semi-konser, hingga sewa genset satuan.
 
-HTML, CSS, dan Vanilla JS, ditambah Worker kecil di Cloudflare untuk layanan agen AI (Markdown, MCP, API). Cara deploy dan daftar cek skor ada di [docs/deploy.md](docs/deploy.md).
+HTML, CSS, dan Vanilla JS, ditambah Worker kecil di Cloudflare untuk layanan agen AI (Markdown, MCP, A2A, API). Cara deploy dan daftar cek skor ada di [docs/deploy.md](docs/deploy.md).
 
 ## Isi halaman
 
@@ -28,7 +28,7 @@ assets/js/main.js       Tautan WhatsApp, tab harga, galeri
 assets/js/katalog.js    Harga, aturan rekomendasi, pesan WhatsApp (dipakai halaman dan Worker)
 assets/js/simulasi.js   Alur pertanyaan
 assets/js/webmcp.js     Alat untuk agen AI di browser (WebMCP)
-worker/                 Worker Cloudflare: Markdown, /mcp, /api/rekomendasi
+worker/                 Worker Cloudflare: Markdown, /mcp, /a2a, /api/rekomendasi
 agent/skills/           Agent Skill yang diterbitkan di /.well-known/agent-skills/
 scripts/build.mjs       Menyusun dist/ (Markdown, llms.txt, OpenAPI, berkas .well-known)
 site.config.json        Alamat situs (siteUrl)

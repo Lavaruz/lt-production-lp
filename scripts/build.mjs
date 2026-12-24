@@ -161,6 +161,26 @@ const skills = readdirSync(join(root, "agent/skills")).sort().map((name) => {
 });
 write(".well-known/agent-skills/index.json", { $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json", skills });
 
+const agentCard = {
+  name: "LT Production",
+  description: "Agen rekomendasi paket sewa sound system, lighting, dan genset di Bantul dan DIY. Memberi estimasi biaya dan tautan WhatsApp, tidak membuat pemesanan.",
+  version: info.version,
+  documentationUrl: `${SITE}llms.txt`,
+  provider: { organization: "LT Production", url: SITE },
+  supportedInterfaces: [{ url: `${SITE}a2a`, protocolBinding: "JSONRPC", protocolVersion: "1.0" }],
+  capabilities: { streaming: false, pushNotifications: false },
+  defaultInputModes: ["application/json", "text/plain"],
+  defaultOutputModes: ["text/plain", "application/json"],
+  skills: [{
+    id: "rekomendasi_paket",
+    name: "Rekomendasi paket dan estimasi biaya",
+    description: `${katalog.ALAT.find((a) => a.name === "rekomendasi_paket").description} Masukan berupa bagian data JSON dengan skema yang sama seperti POST /api/rekomendasi di ${SITE}openapi.json.`,
+    tags: ["sewa", "sound system", "lighting", "genset", "yogyakarta"],
+    examples: ['{"acara":"resepsi","jumlah_tamu":400,"hiburan":"akustik"}', '{"acara":"genset","kapasitas_genset_kva":20}'],
+  }],
+};
+write(".well-known/agent-card.json", agentCard);
+
 const urn = (name, kind) => `urn:air:${site.hostname}:${name}:${kind}`;
 const catalog = {
   specVersion: "1.0",
@@ -168,6 +188,8 @@ const catalog = {
   entries: [
     { identifier: urn("lt-production", "mcp"), type: "application/mcp-server-card+json", url: `${SITE}mcp/server-card`, displayName: info.title, description: info.description,
       representativeQueries: ["sewa sound system di Bantul", "harga sewa genset Yogyakarta", "sewa lighting pernikahan Jogja", "estimasi biaya sound system untuk 500 tamu"] },
+    { identifier: urn("lt-production", "a2a"), type: "application/a2a-agent-card+json", url: `${SITE}.well-known/agent-card.json`, displayName: agentCard.name, description: agentCard.description,
+      representativeQueries: ["rekomendasi paket sound system untuk acara saya", "hitung biaya sewa sound dan genset di Bantul"] },
     ...skills.map((s) => ({ identifier: urn(s.name, "skill"), type: "application/agent-skills+md", url: new URL(s.url, SITE).href, displayName: s.name, description: s.description,
       representativeQueries: ["pilih paket sound system untuk resepsi", "genset berapa kVA untuk acara tenda", "rekomendasi paket sewa sound dan lighting di Jogja"] })),
   ],
@@ -189,6 +211,7 @@ Basecamp di Bogoran RT 02, Trirenggo, Bantul, DI Yogyakarta. Setiap hari 08.00-2
 ## Untuk agen AI
 
 - [Server MCP](${SITE}mcp/server-card): Streamable HTTP di ${SITE}mcp, tanpa login
+- [Agen A2A](${SITE}.well-known/agent-card.json): A2A 1.0 JSON-RPC di ${SITE}a2a, tanpa login
 - [OpenAPI](${SITE}openapi.json): API daftar harga dan rekomendasi paket
 - [Daftar harga JSON](${SITE}api/harga.json)
 ${skills.map((s) => `- [Skill ${s.name}](${new URL(s.url, SITE).href}): cara memilih paket dan batasannya`).join("\n")}
@@ -208,6 +231,7 @@ write("_headers", [
   typed("/.well-known/ard.json", "application/ai-catalog+json"),
   typed("/.well-known/mcp/server-card.json", "application/mcp-server-card+json"),
   typed("/mcp/server-card", "application/mcp-server-card+json"),
+  `/.well-known/agent-card.json\n${cors}`,
   `/.well-known/agent-skills/*\n${cors}`,
   `/api/harga.json\n${cors}`,
   `/openapi.json\n${cors}`,

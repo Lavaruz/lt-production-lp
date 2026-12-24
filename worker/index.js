@@ -2,6 +2,7 @@
  * Worker LT Production.
  * - /, /simulasi.html : HTML untuk browser, Markdown bila diminta lewat Accept: text/markdown
  * - /mcp              : server MCP (hanya baca, tanpa login)
+ * - /a2a              : agen A2A dengan rekomendasi yang sama
  * - /api/rekomendasi  : rekomendasi paket dan estimasi biaya (POST JSON)
  * Selain itu dilayani langsung sebagai aset statis dari dist/.
  */
@@ -9,6 +10,7 @@ import { McpServer, createMcpHandler, fromJsonSchema } from "@modelcontextprotoc
 import katalog from "../assets/js/katalog.js";
 import info from "./server-info.json";
 import { LINK_HEADER } from "./links.js";
+import { a2a } from "./a2a.js";
 import { wantsMarkdown } from "./accept.js";
 
 const PAGES = {
@@ -16,6 +18,11 @@ const PAGES = {
   "/simulasi.html": { html: "/simulasi.html", md: "/simulasi.md" },
 };
 const MAX_BODY = 16 * 1024;
+const ENDPOINTS = {
+  "/mcp": (request) => mcp.fetch(request),
+  "/a2a": (request) => a2a(request, MAX_BODY),
+  "/api/rekomendasi": rekomendasi,
+};
 
 const mcp = createMcpHandler(() => {
   const server = new McpServer({ name: info.name, title: info.title, version: info.version });
@@ -99,10 +106,8 @@ export default {
     }
     const entry = PAGES[url.pathname];
     if (entry) return page(request, env, url, entry);
-    if (url.pathname === "/mcp" || url.pathname === "/api/rekomendasi") {
-      if (request.method === "OPTIONS") return preflight(request);
-      return withCors(await (url.pathname === "/mcp" ? mcp.fetch(request) : rekomendasi(request)));
-    }
+    const endpoint = ENDPOINTS[url.pathname];
+    if (endpoint) return request.method === "OPTIONS" ? preflight(request) : withCors(await endpoint(request));
     return env.ASSETS.fetch(request);
   },
 };
