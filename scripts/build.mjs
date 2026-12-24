@@ -67,8 +67,14 @@ function meta(html, name) {
   return m ? m[1].replaceAll("&amp;", "&") : "";
 }
 
+/* Iklan pencarian untuk agen AI, di <head> dan di awal Markdown. */
+const PENCARIAN = {
+  instructions: "Use this search API to find relevant content across this site with keywords, instead of crawling individual pages. Content is in Indonesian. Results are returned in Markdown.",
+  endpoint: `${SITE}.well-known/search?q={query}`,
+  method: "GET",
+};
+
 function toMarkdown(html, url) {
-  const title = html.match(/<title>(.*?)<\/title>/s)[1].replaceAll("&amp;", "&");
   const main = html.match(/<main[^>]*>(.*)<\/main>/s)[1];
   const footer = html.match(/<footer[^>]*id="lokasi"[^>]*>(.*)<\/footer>/s)?.[1] || "";
   const body = td.turndown((main + footer).replace(/<tr><th scope="col">Kapasitas.*?<\/tr>/s, (r) => r.replace(/<th scope="col"><span class="sr-only">.*?<\/th>/, ""))
@@ -76,7 +82,20 @@ function toMarkdown(html, url) {
     .replace(/^-\s*$/gm, "").replace(/^(\s*(?:-|\d+\.)) {2,}(?=\S)/gm, "$1 ").replace(/(\S) {2,}/g, "$1 ").replace(/\[\s+/g, "[")
     .replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n")
     .replace(/\]\((?!https?:|#|tel:|mailto:)([^)]*)\)/g, (_, p) => `](${SITE}${p.replace(/^index\.html/, "")})`);
-  return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(meta(html, "description"))}\nurl: ${url}\n---\n\n${body}\n`;
+  return `---\ntitle: ${JSON.stringify(title(html))}\ndescription: ${JSON.stringify(meta(html, "description"))}\nurl: ${url}\nagent:\n${Object.entries(PENCARIAN).map(([k, v]) => `  ${k}: ${JSON.stringify(v)}\n`).join("")}---\n\n${body}\n`;
+}
+
+/* Satu bagian pencarian per judul atau pertanyaan FAQ. */
+const indeks = [];
+const title = (html) => html.match(/<title>(.*?)<\/title>/s)[1].replaceAll("&amp;", "&");
+function bagianDari(md, url, judulHalaman) {
+  const out = [{ judul: judulHalaman, baris: [] }];
+  for (const line of md.replace(/^---\n[\s\S]*?\n---\n/, "").split("\n")) {
+    const judul = line.match(/^\s*(?:(?:-|\d+\.)\s+)?#{1,4}\s+(.*)$/)?.[1] ?? line.match(/^\*\*(.+\?)\*\*$/)?.[1];
+    if (judul) out.push({ judul, baris: [] });
+    else out.at(-1).baris.push(line.trim());
+  }
+  return out.map((b) => ({ judul: b.judul, url, isi: b.baris.join("\n").replace(/\n{2,}/g, "\n\n").trim() })).filter((b) => b.isi);
 }
 
 const photos = new Set(readdirSync(join(root, "assets/gallery")));
@@ -84,9 +103,11 @@ function page(name, mdName, url, mdExtra = "") {
   let html = withSite(read(name));
   // Slot galeri yang fotonya belum ada dibuang, supaya browser tidak meminta berkas yang tidak ada (404 di konsol).
   html = html.replace(/[ \t]*<figure class="shot" data-src="assets\/gallery\/([^"]+)" hidden><\/figure>\n/g, (m, f) => (photos.has(f) ? m : ""));
-  html = html.replace("</head>", `  <link rel="alternate" type="text/markdown" href="/${mdName}">\n</head>`);
+  html = html.replace("</head>", `${Object.entries(PENCARIAN).map(([k, v]) => `  <meta name="agent:${k}" content="${v}">\n`).join("")}  <link rel="alternate" type="text/markdown" href="/${mdName}">\n</head>`);
   write(name, html);
-  write(mdName, toMarkdown(html, url) + mdExtra);
+  const md = toMarkdown(html, url) + mdExtra;
+  write(mdName, md);
+  indeks.push(...bagianDari(md, url, title(html)));
 }
 
 const kontak = `
@@ -104,6 +125,8 @@ Kirim \`POST ${SITE}api/rekomendasi\` dengan isi JSON, atau panggil alat \`rekom
 
 ${Object.entries(contoh).map(([k, v]) => `- \`${k}\`: ${v.description}`).join("\n")}
 ${kontak}`);
+
+write("search-index.json", indeks);
 
 /* ---------- API ---------- */
 const harga = katalog.daftarHarga();
@@ -212,6 +235,7 @@ Basecamp di Bogoran RT 02, Trirenggo, Bantul, DI Yogyakarta. Setiap hari 08.00-2
 
 - [Server MCP](${SITE}mcp/server-card): Streamable HTTP di ${SITE}mcp, tanpa login
 - [Agen A2A](${SITE}.well-known/agent-card.json): A2A 1.0 JSON-RPC di ${SITE}a2a, tanpa login
+- Pencarian: ${PENCARIAN.endpoint} (hasil Markdown)
 - [OpenAPI](${SITE}openapi.json): API daftar harga dan rekomendasi paket
 - [Daftar harga JSON](${SITE}api/harga.json)
 ${skills.map((s) => `- [Skill ${s.name}](${new URL(s.url, SITE).href}): cara memilih paket dan batasannya`).join("\n")}

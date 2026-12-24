@@ -44,13 +44,14 @@ Situs ini memerlukan Cloudflare Workers. GitHub Pages tidak bisa mengirim header
 | A2A Agent Card | `/.well-known/agent-card.json`, agen di `/a2a` |
 | Agent Skills | `agent/skills/` |
 | WebMCP | `assets/js/webmcp.js` |
+| Search for Agents (hanya informasi) | `/.well-known/search?q=`, `worker/cari.js` |
 | ARD | `/.well-known/ai-catalog.json` |
 | DNS-AID | Record DNS di atas, perlu domain sendiri |
 
 Sengaja tidak dibuat (akan tetap tampil "fail" atau netral di hasil pindai, tetapi di luar skor):
 
 - **OAuth, Protected Resource, auth.md**: situs ini tidak punya login. Menurut dokumentasi pemindai, ketiganya tidak masuk skor persentase. Memasang metadata palsu akan menyesatkan agen.
-- **Search for Agents, Personal Agent Protocol**: hanya informasi, tidak masuk skor.
+- **Personal Agent Protocol**: hanya informasi, tidak masuk skor.
 - **Web Bot Auth**: untuk situs yang mengirim bot. Hanya informasi, tidak masuk skor.
 - **Commerce (x402, MPP, UCP, ACP)**: untuk pembayaran oleh agen. Pindaian 24 Desember 2026 menandai situs ini "not a commerce site", jadi tidak dinilai.
 

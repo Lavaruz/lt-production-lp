@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { cari, hasilMarkdown } from "../worker/cari.js";
 import { wantsMarkdown } from "../worker/accept.js";
 
 const katalog = createRequire(import.meta.url)("../assets/js/katalog.js");
@@ -55,4 +56,11 @@ test("Markdown hanya untuk klien yang memintanya", () => {
   assert.equal(wantsMarkdown("text/markdown;q=0"), false);
   assert.equal(wantsMarkdown("*/*"), false);
   assert.equal(wantsMarkdown(null), false);
+});
+
+test("pencarian mengurutkan bagian yang cocok", () => {
+  const b = [{ judul: "Lokasi", url: "u", isi: "Bantul" }, { judul: "Sewa Genset", url: "u", isi: "genset 10 kVA Rp 750.000" }];
+  assert.equal(cari(b, "berapa harga genset?")[0].judul, "Sewa Genset");
+  assert.deepEqual(cari(b, "zzz"), []);
+  assert.match(hasilMarkdown("zzz", []), /^# Search results\n/);
 });

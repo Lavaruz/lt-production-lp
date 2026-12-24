@@ -4,6 +4,7 @@
  * - /mcp              : server MCP (hanya baca, tanpa login)
  * - /a2a              : agen A2A dengan rekomendasi yang sama
  * - /api/rekomendasi  : rekomendasi paket dan estimasi biaya (POST JSON)
+ * - /.well-known/search?q= : pencarian isi situs, hasilnya Markdown
  * Selain itu dilayani langsung sebagai aset statis dari dist/.
  */
 import { McpServer, createMcpHandler, fromJsonSchema } from "@modelcontextprotocol/server";
@@ -11,6 +12,7 @@ import katalog from "../assets/js/katalog.js";
 import info from "./server-info.json";
 import { LINK_HEADER } from "./links.js";
 import { a2a } from "./a2a.js";
+import { cari, hasilMarkdown } from "./cari.js";
 import { wantsMarkdown } from "./accept.js";
 
 const PAGES = {
@@ -22,6 +24,7 @@ const ENDPOINTS = {
   "/mcp": (request) => mcp.fetch(request),
   "/a2a": (request) => a2a(request, MAX_BODY),
   "/api/rekomendasi": rekomendasi,
+  "/.well-known/search": search,
 };
 
 const mcp = createMcpHandler(() => {
@@ -97,6 +100,19 @@ async function rekomendasi(request) {
   }
 }
 
+async function search(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD, OPTIONS" } });
+  const url = new URL(request.url);
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 200);
+  if (!q) return Response.json({ error: "Isi parameter q, contoh: /.well-known/search?q=genset" }, { status: 400 });
+  const index = await env.ASSETS.fetch(new URL("/search-index.json", url));
+  if (!index.ok) return Response.json({ error: "Indeks pencarian tidak tersedia." }, { status: 503, headers: { "Retry-After": "60" } });
+  const body = hasilMarkdown(q, cari(await index.json(), q));
+  return new Response(request.method === "HEAD" ? null : body, {
+    headers: { "Content-Type": "text/markdown; charset=utf-8", "Accept-Query": "q", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "noindex" },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -111,7 +127,7 @@ export default {
     const entry = PAGES[url.pathname];
     if (entry) return page(request, env, url, entry);
     const endpoint = ENDPOINTS[url.pathname];
-    if (endpoint) return request.method === "OPTIONS" ? preflight(request) : withCors(await endpoint(request));
+    if (endpoint) return request.method === "OPTIONS" ? preflight(request) : withCors(await endpoint(request, env));
     return env.ASSETS.fetch(request);
   },
 };
