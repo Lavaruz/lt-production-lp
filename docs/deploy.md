@@ -4,10 +4,10 @@ Situs ini memerlukan Cloudflare Workers. GitHub Pages tidak bisa mengirim header
 
 ## Deploy pertama
 
-1. Tambahkan domain ke akun Cloudflare (nameserver domain diarahkan ke Cloudflare).
-2. Isi `site.config.json`, lalu commit:
+1. Tambahkan domain ke akun Cloudflare, lalu arahkan nameserver domain (di Hostinger) ke nameserver dari Cloudflare.
+2. Pastikan alamat di `site.config.json` benar:
    ```json
-   { "siteUrl": "https://domain-anda.com" }
+   { "siteUrl": "https://ltproduction.id" }
    ```
    Deploy sengaja gagal bila ini masih kosong, supaya canonical dan sitemap tidak salah alamat.
 3. Di dashboard Cloudflare: **Workers & Pages → Create → Import a repository**, pilih repo ini. Build command dikosongkan, deploy command `npx wrangler deploy`. Setelah itu setiap push ke `main` otomatis terbit. Alternatif dari komputer: `npx wrangler login`, lalu `npm run deploy`.
@@ -19,7 +19,7 @@ Situs ini memerlukan Cloudflare Workers. GitHub Pages tidak bisa mengirim header
 
   | Type | Name | Priority | Target | Value |
   |---|---|---|---|---|
-  | SVCB | `_index._agents` | 1 | `domain-anda.com` | `alpn="h2,h3"` |
+  | SVCB | `_index._agents` | 1 | `ltproduction.id` | `alpn="h2,h3"` |
 
 - **DNSSEC**: aktifkan di **DNS → Settings**. Disarankan untuk DNS-AID, tidak wajib.
 - **AI bot**: pastikan pemblokiran bot AI dan robots.txt terkelola milik Cloudflare **nonaktif**. Kalau aktif, Cloudflare dapat menolak bot AI atau mengubah `robots.txt` di repo ini.
