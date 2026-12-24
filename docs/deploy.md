@@ -55,6 +55,6 @@ Sengaja tidak dibuat (akan tetap tampil "fail" atau netral di hasil pindai, teta
 - **Web Bot Auth**: untuk situs yang mengirim bot. Hanya informasi, tidak masuk skor.
 - **Commerce (x402, MPP, UCP, ACP)**: untuk pembayaran oleh agen. Pindaian 24 Desember 2026 menandai situs ini "not a commerce site", jadi tidak dinilai.
 
-Selain persentase, pemindai memberi level 0 sampai 5. Tanpa login atau Web Bot Auth, situs ini diperkirakan berhenti di level 4, karena level 5 mensyaratkan salah satunya.
+Selain persentase, pemindai memberi level 0 sampai 5. Hasil pindai https://ltproduction.id pada 24 Desember 2026: level 5 (Agent-Native).
 
 Kebijakan di `robots.txt`: bot AI boleh membaca situs dan memakainya untuk menjawab (`ai-input=yes`), tetapi tidak untuk melatih model (`ai-train=no`). Nilainya boleh diganti tanpa memengaruhi cek.
