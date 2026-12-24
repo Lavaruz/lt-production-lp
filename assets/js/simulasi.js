@@ -1,69 +1,15 @@
 /**
  * Halaman Bantu Pilih Paket: alur pertanyaan, lalu rekomendasi di akhir.
- * Butuh main.js (window.LTP). Harga di sini harus sama dengan daftar harga di index.html.
+ * Butuh katalog.js (window.LTKatalog): data harga, aturan rekomendasi, dan pesan WhatsApp ada di sana.
  */
 (function () {
   "use strict";
-  if (!window.LTP) return;
-  var rupiah = window.LTP.rupiah, waUrl = window.LTP.waUrl;
+  var K = window.LTKatalog;
+  if (!K) return;
+  var rupiah = K.rupiah, waUrl = K.waUrl;
+  var SOUND = K.SOUND, REASON = K.REASON, GENSET = K.GENSET, AC_PRICE = K.AC_PRICE, MISTY_PRICE = K.MISTY_PRICE;
+  var ACARA = K.ACARA, TAMU = K.TAMU, MUSIK = K.MUSIK, BEBAN = K.BEBAN, QTY_MAX = K.QTY_MAX;
 
-  /* ---------- Data harga resmi ---------- */
-  var SOUND = {
-    A:       { name: "Paket A",       full: "Sound System Paket A",       price: 850000,   watt: null,       guests: "±100 tamu",   genset: null },
-    B:       { name: "Paket B",       full: "Sound System Paket B",       price: 1300000,  watt: "3.000 W",  guests: "±500 tamu",   genset: null },
-    silver:  { name: "Paket Silver",  full: "Sound System Paket Silver",  price: 2500000,  watt: "5.000 W",  guests: "±500 tamu",   genset: 10 },
-    gold:    { name: "Paket Gold",    full: "Sound System Paket Gold",    price: 3500000,  watt: "5.000 W",  guests: "±800 tamu",   genset: 20 },
-    premium: { name: "Premium Large", full: "Sound System Premium Large", price: 12000000, watt: "10.000 W", guests: "±1.000 tamu", genset: 40 }
-  };
-  var ORDER = ["A", "B", "silver", "gold", "premium"];
-  var REASON = {
-    A: "Cukup untuk sekitar 100 tamu: 2 speaker aktif, 1 monitor, mixer 8 channel, dan 2 mic wireless untuk sambutan, MC, atau pengajian.",
-    B: "Untuk sekitar 500 tamu dengan hiburan akustik: 3.000 W dengan 2 speaker delay agar area tamu belakang tetap terdengar, mixer digital 12 channel, dan 2 direct box.",
-    silver: "Untuk band di sekitar 500 tamu: 5.000 W, mixer digital Midas MR18, 6 direct box, dan sudah termasuk Genset 10 kVA.",
-    gold: "Untuk sekitar 800 tamu dengan band atau musik klasik: 5.000 W (Top 215 dan Sub 218), mixer Midas M32 32 channel, dan Genset 20 kVA sudah termasuk.",
-    premium: "Untuk sekitar 1.000 tamu atau semi-konser: line array 10.000 W, 6 monitor panggung, mixer digital 32 channel, dan Genset 40 kVA sudah termasuk."
-  };
-  var LIGHTING = {
-    none:      null,
-    general:   { name: "Lighting General",   price: 750000 },
-    minimalis: { name: "Lighting Minimalis", price: 1800000 },
-    silver:    { name: "Lighting Silver",    price: 3500000 },
-    gold:      { name: "Lighting Gold",      price: 5000000 }
-  };
-  var GENSET = [
-    { kva: 10, price: 750000 }, { kva: 15, price: 1000000 }, { kva: 20, price: 1350000 },
-    { kva: 25, price: 1550000 }, { kva: 30, price: 1850000 }, { kva: 40, price: 2400000 },
-    { kva: 50, price: 3000000 }, { kva: 60, price: 3500000 }, { kva: 80, price: 4000000 },
-    { kva: 100, price: 5000000 }
-  ];
-  var AC_PRICE = 850000, MISTY_PRICE = 250000, QTY_MAX = 10;
-
-  /* ---------- Pertanyaan ---------- */
-  var ACARA = {
-    kecil:    { label: "Lamaran, pengajian, atau rapat", tamu: ["100", "500"], musik: ["mc", "akustik", "band"] },
-    resepsi:  { label: "Akad atau resepsi pernikahan, atau gathering", tamu: ["100", "500", "800", "1000"], musik: ["mc", "akustik", "band"] },
-    besar:    { label: "Gala dinner, konser, atau event besar", tamu: ["500", "800", "1000"], musik: ["akustik", "band", "konser"] },
-    genset:   { label: "Hanya butuh listrik (sewa genset)" }
-  };
-  var TAMU = {
-    "100":  { label: "Sekitar 100 tamu atau kurang", tier: "A" },
-    "500":  { label: "Sekitar 300–500 tamu", tier: "B" },
-    "800":  { label: "Sekitar 500–800 tamu", tier: "gold" },
-    "1000": { label: "Sekitar 1.000 tamu atau lebih", tier: "premium" }
-  };
-  var MUSIK = {
-    mc:      { label: "Hanya sambutan, MC, atau doa", tier: "A" },
-    akustik: { label: "Musik akustik (gitar, keyboard, vokal)", tier: "B" },
-    band:    { label: "Band atau alat musik klasik", tier: "silver" },
-    konser:  { label: "Full band, panggung konser atau semi-konser", tier: "premium" }
-  };
-  var BEBAN = {
-    "10":  { label: "Sound kecil dan lampu standar di acara rumahan", kva: 10 },
-    "20":  { label: "Resepsi tenda dengan sound band dan lighting", kva: 20 },
-    "40":  { label: "Full band, lighting lengkap, atau acara outdoor menengah", kva: 40 },
-    "100": { label: "Konser atau event skala besar", kva: 100 },
-    lain:  { label: "Saya tahu kapasitas yang dibutuhkan", kva: null }
-  };
   var LIGHT_Q = [
     { v: "none", t: "Cukup cahaya yang sudah ada di lokasi", m: "" },
     { v: "general", t: "Wajah pengantin atau pembicara terang di foto dan video", m: "Lighting General · Rp 750.000" },
@@ -181,61 +127,8 @@
   }
 
   /* ---------- Hasil ---------- */
-  function pickPackage() {
-    if (override) return override;
-    var t = [TAMU[answers.tamu].tier, MUSIK[answers.musik].tier];
-    return ORDER[Math.max(ORDER.indexOf(t[0]), ORDER.indexOf(t[1]))];
-  }
-
-  function compute() {
-    var a = answers, items = [], advise = false, pkg = null;
-    if (a.acara === "genset") {
-      var kva = a.beban === "lain" ? Number(a.kva) : BEBAN[a.beban].kva;
-      var g = GENSET.filter(function (x) { return x.kva === kva; })[0] || GENSET[0];
-      items.push({ name: "Sewa Genset " + g.kva + " kVA", note: "Durasi 8 jam, termasuk BBM solar & kru", price: g.price });
-    } else {
-      pkg = pickPackage();
-      var s = SOUND[pkg];
-      items.push({ name: s.full, note: [s.guests, s.watt].filter(Boolean).join(" · ") + " · per acara", price: s.price });
-      if (s.genset) items.push({ name: "Genset " + s.genset + " kVA", note: "Sudah termasuk dalam paket", price: 0, included: true });
-      else if (a.power === "need") {
-        items.push({ name: "Genset 10 kVA", note: "Durasi 8 jam, termasuk BBM solar & kru", price: GENSET[0].price });
-        if (pkg === "B") advise = true;
-      }
-      var l = LIGHTING[a.light];
-      if (l) items.push({ name: l.name, note: "Per acara · termasuk tripod, kru & instalasi", price: l.price });
-      if (a.ac >= 1) items.push({ name: "AC Pelaminan 4 PK" + (a.ac > 1 ? " × " + a.ac : ""), note: rupiah(AC_PRICE) + " per unit (1 AC 2 PK + 2 AC 1 PK)", price: AC_PRICE * a.ac });
-      if (a.misty >= 1) items.push({ name: "Mistyfan" + (a.misty > 1 ? " × " + a.misty : ""), note: rupiah(MISTY_PRICE) + " per unit", price: MISTY_PRICE * a.misty });
-    }
-    var total = items.reduce(function (n, it) { return n + it.price; }, 0);
-    return { pkg: pkg, items: items, total: total, advise: advise };
-  }
-
-  function answerLines() {
-    var a = answers, out = [["Acara", ACARA[a.acara].label]];
-    if (a.acara === "genset") {
-      var kva = a.beban === "lain" ? a.kva + " kVA" : BEBAN[a.beban].label;
-      out.push(["Kebutuhan listrik", kva]);
-    } else {
-      out.push(["Perkiraan tamu", TAMU[a.tamu].label], ["Hiburan", MUSIK[a.musik].label],
-        ["Listrik lokasi", a.power === "need" ? "Listrik rumah / area tenda (butuh genset)" : "Listrik gedung / daya besar (aman)"]);
-    }
-    out.push(["Lokasi", a.area === "luar" ? "Di luar Kabupaten Bantul" : "Kabupaten Bantul"]);
-    return out;
-  }
-
-  function message(r) {
-    var a = answers, lines = ["Halo, LT Production.", "", "Saya telah menggunakan fitur Bantu Pilih Paket di situs LT Production dan ingin mengonfirmasi ketersediaan tanggal dengan rincian berikut:", ""];
-    answerLines().forEach(function (x) { lines.push(x[0] + ": " + x[1]); });
-    lines.push("", "Rekomendasi:");
-    r.items.forEach(function (it) { lines.push("- " + it.name + ": " + (it.included ? "termasuk paket" : rupiah(it.price))); });
-    lines.push("", "Estimasi total: " + rupiah(r.total) + (a.area === "luar" ? " (belum termasuk ongkos kirim)" : ""));
-    lines.push("", "Tanggal acara: [Tanggal Acara]", "Lokasi lengkap: [Lokasi Lengkap]", "", "Mohon informasi ketersediaan tanggal dan langkah selanjutnya. Terima kasih.");
-    return lines.join("\n");
-  }
-
   function renderResult(focus) {
-    var r = compute(), a = answers;
+    var a = answers, r = K.hitung(a, override);
     el.form.hidden = true; el.progress.hidden = true; el.result.hidden = false;
     el.page.classList.add("is-result");
     var title = document.getElementById("res-title"), why = document.getElementById("res-why"), ok = document.getElementById("res-ok");
@@ -251,7 +144,7 @@
       ok.hidden = true;
     }
     document.getElementById("res-advisory").hidden = !r.advise;
-    document.getElementById("res-answers").innerHTML = answerLines().map(function (x) { return "<li><span class=\"mono\">" + x[0] + "</span>" + x[1] + "</li>"; }).join("");
+    document.getElementById("res-answers").innerHTML = K.ringkasJawaban(a).map(function (x) { return "<li><span class=\"mono\">" + x[0] + "</span>" + x[1] + "</li>"; }).join("");
     var list = document.getElementById("sum-list"); list.innerHTML = "";
     r.items.forEach(function (it) {
       var li = document.createElement("li"); if (it.included) li.className = "is-included";
@@ -262,7 +155,7 @@
     });
     document.getElementById("sum-total").textContent = rupiah(r.total);
     document.getElementById("sum-ship").hidden = a.area !== "luar";
-    document.getElementById("sim-wa").setAttribute("href", waUrl(message(r)));
+    document.getElementById("sim-wa").setAttribute("href", waUrl(K.pesan(a, r)));
     if (focus !== false) { title.focus({ preventScroll: true }); el.wizard.scrollIntoView({ block: "start" }); }
   }
 

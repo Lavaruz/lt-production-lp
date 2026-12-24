@@ -1,0 +1,23 @@
+{
+  "name": "lt-production-lp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing page LT Production beserta layanan untuk agen AI, di Cloudflare Workers.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0"
+  },
+  "devDependencies": {
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "wrangler": "^4.177.0"
+  }
+}

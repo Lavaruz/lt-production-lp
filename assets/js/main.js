@@ -3,26 +3,17 @@
  * - Tautan WhatsApp (pesan otomatis, di-encode dengan encodeURIComponent)
  * - Tab daftar harga
  * - Galeri dokumentasi lokal dengan fallback
- * - Menyediakan window.LTP (nomor WA, waUrl, rupiah) untuk simulasi.js
  *
- * Nomor WhatsApp diatur di satu tempat: WA_NUMBER.
- * Data harga untuk simulasi ada di assets/js/simulasi.js dan harus sama dengan daftar harga di index.html.
+ * Butuh katalog.js (window.LTKatalog): nomor WhatsApp dan data harga ada di sana.
  */
 (function () {
   "use strict";
 
   document.documentElement.classList.add("js");
 
-  var WA_NUMBER = "6285740159888";
-  function rupiah(n) {
-    return "Rp " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
-
-  function waUrl(text) {
-    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
-  }
-
-  window.LTP = { WA_NUMBER: WA_NUMBER, waUrl: waUrl, rupiah: rupiah };
+  var K = window.LTKatalog;
+  if (!K) return;
+  var waUrl = K.waUrl;
 
   /* ---------- Tautan WhatsApp statis ---------- */
   var GENERAL_MSG =

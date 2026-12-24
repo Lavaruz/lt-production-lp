@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lt-production-lp",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-15",
+  // Domain dan sertifikat dipasang otomatis saat deploy. www dialihkan ke domain utama oleh Worker.
+  "routes": [
+    { "pattern": "ltproduction.id", "custom_domain": true },
+    { "pattern": "www.ltproduction.id", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  // Dijalankan otomatis oleh `wrangler dev` dan `wrangler deploy`.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    // Hanya halaman HTML dan endpoint ini yang lewat Worker. Aset lain langsung dari CDN.
+    "run_worker_first": ["/", "/index.html", "/simulasi.html", "/mcp", "/a2a", "/api/rekomendasi", "/.well-known/search"]
+  }
+}
