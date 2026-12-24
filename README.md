@@ -15,6 +15,8 @@ HTML, CSS, dan Vanilla JS, ditambah Worker kecil di Cloudflare untuk layanan age
 
 **Bantu Pilih Paket (`simulasi.html`)**: alur pertanyaan (acara, jumlah tamu, hiburan, kondisi listrik dan lokasi, tambahan), dengan rekomendasi paket, estimasi biaya, saran Paket B + genset ke Paket Silver, dan pesan WhatsApp terstruktur baru muncul di akhir. Beranda tidak menampilkan solusi tersebut.
 
+**Halaman layanan (`sewa-sound-system.html`, `sewa-lighting.html`, `sewa-genset.html`)**: untuk pencarian lokal seperti "sewa genset Bantul". Dibuat saat build oleh `scripts/layanan.mjs`; harga dan lokasinya diambil dari `index.html`.
+
 Tidak ada testimoni, portofolio, atau angka klaim karangan. Semua harga dan ketentuan mengikuti price list resmi.
 
 ## Struktur folder
@@ -31,6 +33,7 @@ assets/js/webmcp.js     Alat untuk agen AI di browser (WebMCP)
 worker/                 Worker Cloudflare: Markdown, /mcp, /a2a, /api/rekomendasi
 agent/skills/           Agent Skill yang diterbitkan di /.well-known/agent-skills/
 scripts/build.mjs       Menyusun dist/ (Markdown, llms.txt, OpenAPI, berkas .well-known)
+scripts/layanan.mjs     Teks dan templat halaman layanan (sewa sound, lighting, genset)
 site.config.json        Alamat situs (siteUrl)
 assets/gallery/         Foto dokumentasi asli (doc-01.webp … doc-06.webp) + README
 assets/img/             Logo, favicon, gambar share
@@ -47,6 +50,7 @@ tests/                  Cek harga HTML = katalog, rekomendasi, dan negosiasi Mar
 |---|---|
 | Nomor WhatsApp | `WA_NUMBER` di `assets/js/katalog.js`, plus link `wa.me`, `tel:`, dan JSON-LD di HTML |
 | Harga | Daftar harga dan JSON-LD di `index.html` **dan** objek `SOUND`, `LIGHTING`, `GENSET`, `AC_PRICE`, `MISTY_PRICE` di `assets/js/katalog.js`. Jalankan `npm test` untuk memastikan semuanya sama. |
+| Teks halaman layanan | `scripts/layanan.mjs`. Halaman baru juga perlu ditambah di `sitemap.xml`, `worker/index.js`, dan `wrangler.jsonc` (`npm test` memeriksanya). |
 | CSS atau JS | Naikkan angka `?v=` di `index.html`, `simulasi.html`, dan `404.html`, karena berkasnya di-cache setahun di Cloudflare |
 | Foto dokumentasi | Taruh `doc-01.webp` … `doc-06.webp` di `assets/gallery/` (lihat `assets/gallery/README.md`) |
 | Logo | `assets/img/logo-mark.svg` (header) dan `assets/img/logo.svg` (footer). Masih gambar ulang dari banner Google Maps; ganti dengan file logo asli bila ada. |
