@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lt-production-lp",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-15",
+  // Dijalankan otomatis oleh `wrangler dev` dan `wrangler deploy`.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    // Hanya halaman HTML dan endpoint ini yang lewat Worker. Aset lain langsung dari CDN.
+    "run_worker_first": ["/", "/index.html", "/simulasi.html", "/mcp", "/api/rekomendasi"]
+  }
+}

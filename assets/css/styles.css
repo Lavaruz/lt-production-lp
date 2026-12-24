@@ -488,7 +488,7 @@ button, input { font: inherit; color: inherit; }
 }
 
 /* ---------- Halaman Bantu Pilih Paket ---------- */
-.wizard-page { padding: var(--s-7) 0 var(--s-8); min-height: 70vh; }
+.wizard-page { padding: var(--s-7) 0 var(--s-8); min-height: 100vh; } /* tinggi penuh supaya footer tidak bergeser saat pertanyaan dimuat */
 .wizard-intro { display: flex; flex-direction: column; gap: var(--s-4); align-self: start; }
 .wizard-intro h1 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); max-width: 16ch; }
 .back-link { font-size: var(--fs-small); color: var(--c-muted); text-underline-offset: 3px; width: fit-content; }

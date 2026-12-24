@@ -2,7 +2,7 @@
 
 Halaman konsultasi cepat untuk **LT Production**, penyedia sewa **sound system, lighting, dan genset** di Bantul, Daerah Istimewa Yogyakarta. Melayani pernikahan, lamaran, pengajian, rapat, gathering, gala dinner, semi-konser, hingga sewa genset satuan.
 
-Website statis murni (HTML + CSS + Vanilla JS), tanpa proses build. Di-deploy lewat GitHub Pages: `https://lavaruz.github.io/lt-production-lp/`.
+HTML, CSS, dan Vanilla JS, ditambah Worker kecil di Cloudflare untuk layanan agen AI (Markdown, MCP, API). Cara deploy dan daftar cek skor ada di [docs/deploy.md](docs/deploy.md).
 
 ## Isi halaman
 
@@ -25,35 +25,43 @@ simulasi.html           Halaman Bantu Pilih Paket (alur pertanyaan, rekomendasi 
 assets/css/tokens.css   Design token (warna, font, jarak)
 assets/css/styles.css   Style semua komponen
 assets/js/main.js       Tautan WhatsApp, tab harga, galeri
-assets/js/simulasi.js   Alur pertanyaan dan perhitungan estimasi
+assets/js/katalog.js    Harga, aturan rekomendasi, pesan WhatsApp (dipakai halaman dan Worker)
+assets/js/simulasi.js   Alur pertanyaan
+assets/js/webmcp.js     Alat untuk agen AI di browser (WebMCP)
+worker/                 Worker Cloudflare: Markdown, /mcp, /api/rekomendasi
+agent/skills/           Agent Skill yang diterbitkan di /.well-known/agent-skills/
+scripts/build.mjs       Menyusun dist/ (Markdown, llms.txt, OpenAPI, berkas .well-known)
+site.config.json        Alamat situs (siteUrl)
 assets/gallery/         Foto dokumentasi asli (doc-01.webp … doc-06.webp) + README
 assets/img/             Logo, favicon, gambar share
 assets/img/lighting/    Ilustrasi perangkat lighting (background transparan)
 assets/img/support/     Ilustrasi AC dan Mistyfan (background transparan)
 docs/                   Riset brand dan design system
-scripts/                Pembuat gambar share (Open Graph)
+scripts/og-image.*      Pembuat gambar share (Open Graph)
+tests/                  Cek harga HTML = katalog, rekomendasi, dan negosiasi Markdown
 ```
 
 ## Mengubah data
 
 | Yang diubah | Di mana |
 |---|---|
-| Nomor WhatsApp | `WA_NUMBER` di `assets/js/main.js`, plus link `tel:` dan JSON-LD di `index.html` |
-| Harga | Daftar harga di `index.html` **dan** objek `SOUND`, `LIGHTING`, `GENSET`, `AC_PRICE`, `MISTY_PRICE` di `assets/js/simulasi.js`. Keduanya harus sama. |
+| Nomor WhatsApp | `WA_NUMBER` di `assets/js/katalog.js`, plus link `wa.me`, `tel:`, dan JSON-LD di HTML |
+| Harga | Daftar harga dan JSON-LD di `index.html` **dan** objek `SOUND`, `LIGHTING`, `GENSET`, `AC_PRICE`, `MISTY_PRICE` di `assets/js/katalog.js`. Jalankan `npm test` untuk memastikan semuanya sama. |
+| CSS atau JS | Naikkan angka `?v=` di `index.html`, `simulasi.html`, dan `404.html`, karena berkasnya di-cache setahun di Cloudflare |
 | Foto dokumentasi | Taruh `doc-01.webp` … `doc-06.webp` di `assets/gallery/` (lihat `assets/gallery/README.md`) |
 | Logo | `assets/img/logo-mark.svg` (header) dan `assets/img/logo.svg` (footer). Masih gambar ulang dari banner Google Maps; ganti dengan file logo asli bila ada. |
 
 ## Coba di komputer
 
 ```bash
-python3 -m http.server 8000
-# atau
-npx serve .
+npm install
+npm run dev     # http://localhost:8787, sama seperti di Cloudflare
+npm test
 ```
 
 ## Domain
 
-Bila memakai domain sendiri, ganti `https://lavaruz.github.io/lt-production-lp/` di `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt`, dan `sitemap.xml`.
+Isi `siteUrl` di `site.config.json`. Build mengganti alamat GitHub Pages di HTML, `robots.txt`, dan `sitemap.xml` dengan alamat itu, jadi berkas sumber tidak perlu diubah.
 
 Setelah mengubah teks gambar share, buat ulang gambarnya:
 

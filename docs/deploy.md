@@ -1,0 +1,56 @@
+# Deploy ke Cloudflare dan cek skor
+
+Situs ini memerlukan Cloudflare Workers. GitHub Pages tidak bisa mengirim header `Link`, versi Markdown, atau menjalankan `/mcp`, jadi sebagian cek isitagentready.com pasti gagal di sana. Fitur Markdown bawaan Cloudflare (paket Pro) tidak dibutuhkan karena Worker di repo ini yang mengerjakannya.
+
+## Deploy pertama
+
+1. Tambahkan domain ke akun Cloudflare (nameserver domain diarahkan ke Cloudflare).
+2. Isi `site.config.json`, lalu commit:
+   ```json
+   { "siteUrl": "https://domain-anda.com" }
+   ```
+   Deploy sengaja gagal bila ini masih kosong, supaya canonical dan sitemap tidak salah alamat.
+3. Di dashboard Cloudflare: **Workers & Pages → Create → Import a repository**, pilih repo ini. Build command dikosongkan, deploy command `npx wrangler deploy`. Setelah itu setiap push ke `main` otomatis terbit. Alternatif dari komputer: `npx wrangler login`, lalu `npm run deploy`.
+4. Di Worker-nya: **Settings → Domains & Routes → Add → Custom domain**, isi domain yang sama dengan `siteUrl`.
+
+## Setelan domain di Cloudflare
+
+- **DNS-AID** (cek "DNS for AI Discovery"). Tambahkan record di **DNS → Records**:
+
+  | Type | Name | Priority | Target | Value |
+  |---|---|---|---|---|
+  | SVCB | `_index._agents` | 1 | `domain-anda.com` | `alpn="h2,h3"` |
+
+- **DNSSEC**: aktifkan di **DNS → Settings**. Disarankan untuk DNS-AID, tidak wajib.
+- **AI bot**: pastikan pemblokiran bot AI dan robots.txt terkelola milik Cloudflare **nonaktif**. Kalau aktif, Cloudflare dapat menolak bot AI atau mengubah `robots.txt` di repo ini.
+- **Bot Fight Mode**: nonaktifkan bila pemindai mendapat halaman tantangan (403).
+
+## Setelah terbit
+
+1. Pindai domain di <https://isitagentready.com/> dan <https://pagespeed.web.dev/>.
+2. Daftarkan domain di [Google Search Console](https://search.google.com/search-console) dan kirim `sitemap.xml`.
+3. Matikan GitHub Pages (**Settings → Pages**) supaya tidak ada dua salinan situs di Google.
+
+## Yang dicek isitagentready.com
+
+| Cek | Dipenuhi oleh |
+|---|---|
+| robots.txt, aturan bot AI, Content Signals | `robots.txt` |
+| Sitemap | `sitemap.xml` |
+| Header Link | `worker/links.js` |
+| Markdown | `worker/index.js`, isi dari `scripts/build.mjs` |
+| API Catalog | `/.well-known/api-catalog`, API di `/api/` |
+| MCP Server Card | `/.well-known/mcp/server-card.json`, server di `/mcp` |
+| Agent Skills | `agent/skills/` |
+| WebMCP | `assets/js/webmcp.js` |
+| ARD | `/.well-known/ai-catalog.json` |
+| DNS-AID | Record DNS di atas, perlu domain sendiri |
+
+Sengaja tidak dibuat:
+
+- **OAuth, Protected Resource, auth.md**: situs ini tidak punya login. Menurut dokumentasi pemindai, ketiganya tidak masuk skor persentase. Memasang metadata palsu akan menyesatkan agen.
+- **Web Bot Auth**: untuk situs yang mengirim bot. Hanya informasi, tidak masuk skor.
+- **A2A Agent Card**: cek opsional untuk situs yang menjalankan agen sendiri.
+- **Commerce (x402, MPP, UCP, ACP)**: untuk pembayaran oleh agen. Hanya dinilai bila pemindai menganggap situs ini toko online.
+
+Kebijakan di `robots.txt`: bot AI boleh membaca situs dan memakainya untuk menjawab (`ai-input=yes`), tetapi tidak untuk melatih model (`ai-train=no`). Nilainya boleh diganti tanpa memengaruhi cek.
